@@ -3,7 +3,22 @@
 #include <fstream>
 #include <stdexcept>
 #include <string>
+#include <sstream>
 
+std::string trimWhiteSpaces(const std::string &line)
+{
+    std::stringstream ss(line);
+    std::string word = "";
+    std::string result = "";
+
+    while (ss >> word) {
+        if (!result.empty()) {
+            result += ' ';
+        }
+        result += word;
+    }
+    return result;
+}
 
 std::string Parser::clean(const std::string &line) {
     std::string clean = line;
@@ -11,7 +26,7 @@ std::string Parser::clean(const std::string &line) {
 
     if (pos != std::string::npos)
         clean = clean.substr(0, pos);
-    return clean;
+    return trimWhiteSpaces(clean);
 }
 
 
