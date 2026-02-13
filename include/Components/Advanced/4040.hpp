@@ -1,0 +1,3 @@
+#ifndef TWELVE_BIT_COUNTER_HPP_
+#define TWELVE_BIT_COUNTER_HPP_
+#endif
