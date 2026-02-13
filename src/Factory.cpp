@@ -1,5 +1,5 @@
 #include "Factory.hpp"
-#include "AComponent.hpp"
+#include "Components/AComponent.hpp"
 
 namespace nts {
     class InputComponent : public AComponent {
