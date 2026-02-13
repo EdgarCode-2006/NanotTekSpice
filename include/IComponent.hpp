@@ -2,6 +2,7 @@
 #define ICOMPONENT_HPP_
 
 #include <cstddef>
+#include <string>
 
 namespace nts
 {

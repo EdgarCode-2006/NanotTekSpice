@@ -1,0 +1,3 @@
+#ifndef EIGHT_BITSHIFT_REG_HPP_
+#define EIGHT_BITSHIFT_REG_HPP_
+#endif
