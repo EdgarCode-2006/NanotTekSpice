@@ -25,4 +25,13 @@ class Factory {
         std::map<std::string, Creator> _fMap;
 };
 
+class FactoryException : public std::exception {
+    public:
+        FactoryException(const std::string& message) : message_(message) {}
+        const char* what() const throw() { return message_.c_str(); }
+
+    private:
+        std::string message_;
+};
+
 #endif

@@ -15,7 +15,7 @@ std::unique_ptr<nts::IComponent> Factory::createComponent(const std::string &com
     auto it = this->_fMap.find(componentName);
 
     if (it == this->_fMap.end())
-        throw "error";
+        throw FactoryException("Component Not found");
 
     return it->second();
 }
