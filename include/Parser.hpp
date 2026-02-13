@@ -1,6 +1,7 @@
 
 #ifndef PARSER_HPP_
 #define PARSER_HPP_
+#include "Factory.hpp"
 #include "Simulator.hpp"
 #include <string>
 #define CHIPSET_KEYWORD  ".chipsets:"
@@ -28,6 +29,7 @@ class Parser {
         std::string clean(const std::string &line);
 
         Simulator &_sim;
+        Factory facto;
 };
 
 #endif

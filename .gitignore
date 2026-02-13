@@ -61,3 +61,5 @@ vcpkg_installed/
 Testing/
 .cache/
 compile_flags.txt
+
+nanotekspice

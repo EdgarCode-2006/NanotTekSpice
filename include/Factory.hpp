@@ -8,7 +8,7 @@
 
 class Factory {
     public:
-        using Creator = std::function<std::unique_ptr<nts::IComponent>()>;
+        using Creator = std::function<std::unique_ptr<nts::IComponent>(const std::string &name)>;
 
         Factory();
         ~Factory() = default;
@@ -19,7 +19,7 @@ class Factory {
         Factory &operator=(Factory &&) = delete;
         Factory &operator=(const Factory &) = delete;
 
-        std::unique_ptr<nts::IComponent> createComponent(const std::string &componentName) const;
+        std::unique_ptr<nts::IComponent> createComponent(const std::string &componentType, const std::string &componentName) const;
 
     private:
         std::map<std::string, Creator> _fMap;

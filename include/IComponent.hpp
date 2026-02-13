@@ -2,6 +2,7 @@
 #define ICOMPONENT_HPP_
 
 #include <cstddef>
+#include <string>
 
 namespace nts
 {
@@ -22,6 +23,8 @@ namespace nts
             virtual nts::Tristate compute(std::size_t pin) = 0;
 
             virtual void setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin) = 0;
+
+            virtual const std::string getName(void) const = 0;
     };
 }
 

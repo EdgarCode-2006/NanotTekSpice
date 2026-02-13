@@ -12,8 +12,7 @@ int main(const int argc, const char *argv[])
         Parser parser(sim);
 
         parser.parseFile(argv[1]);
-        // Parser + Factory
-        // Simulator
+        sim.run();
         return SUCCESS;
     } catch (const std::runtime_error &e) {
         std::cerr << e.what() << "\n";

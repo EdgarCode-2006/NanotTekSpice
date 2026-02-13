@@ -6,7 +6,10 @@
 
 NAME        =   nanotekspice
 
-SRC_CORE    =   src/Parser.cpp
+SRC_CORE    =   src/Parser.cpp	\
+				src/Factory.cpp	\
+				src/AComponent.cpp	\
+				src/Simulator.cpp
 
 SRC_MAIN    =   src/main.cpp
 
