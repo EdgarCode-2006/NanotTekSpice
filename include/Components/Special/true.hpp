@@ -1,3 +1,13 @@
 #ifndef TRUE_HPP_
 #define TRUE_HPP_
+#include "AComponent.hpp"
+
+namespace nts {
+    class TrueComponent : public AComponent {
+        public:
+            TrueComponent(const std::string &name) : AComponent(name, 1) {};
+            void simulate(std::size_t) override {};
+            nts::Tristate compute(std::size_t) override { return nts::True; };
+    };
+}
 #endif
