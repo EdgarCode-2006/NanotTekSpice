@@ -1,31 +1,6 @@
 #include "Factory.hpp"
 #include "Components/AComponent.hpp"
-
-namespace nts {
-    class InputComponent : public AComponent {
-        public:
-            InputComponent(const std::string &name) : AComponent(name, 1) {};
-            void simulate(std::size_t) override {}
-            nts::Tristate compute(std::size_t) override { return nts::Undefined; }
-
-    };
-    class OutputComponent : public AComponent {
-        public:
-            OutputComponent(const std::string &name) : AComponent(name, 1) {};
-            void simulate(std::size_t) override {}
-            nts::Tristate compute(std::size_t) override { return nts::Undefined; }
-
-    };
-
-    class Component4081 : public AComponent {
-        public:
-            Component4081(const std::string &name) : AComponent(name, 14) {};
-            void simulate(std::size_t) override {}
-            nts::Tristate compute(std::size_t) override { return nts::Undefined; }
-
-    };
-}
-
+#include "Components/Comps.hpp"
 
 Factory::Factory()
 {
