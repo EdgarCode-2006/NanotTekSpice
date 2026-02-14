@@ -6,4 +6,4 @@ void nts::ClockComponent::simulate(std::size_t)
         this->_state = True;
     else
         this->_state = False;
-} 
+}

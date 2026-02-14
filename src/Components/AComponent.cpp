@@ -1,24 +1,34 @@
-#include "AComponent.hpp"
+#include "Components/AComponent.hpp"
 #include <iostream>
 #include <stdexcept>
 
 namespace nts {
-    void AComponent::setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin)
+    IPin &AComponent::getPin(const std::size_t pinNumber) const {
+        if (pinNumber > this->_nbPin || pinNumber == 0) {
+            throw APinException("Pin not in scope.");
+        } 
+        return this->_pins.at(pinNumber).get();
+    }
+
+    void AComponent::setLink(std::size_t pinNumber, nts::IComponent &other, std::size_t otherPinNumber)
     {
-        if (pin == 0 || (this->_nbPin > 0 && pin > this->_nbPin)) {
-            std::cout << this->getName() <<" "  <<pin  << " " << this->_nbPin << "\n";
+        if (pinNumber == 0 || (this->_nbPin > 0 && pinNumber > this->_nbPin)) {
+            std::cout << this->getName() <<" "  <<pinNumber  << " " << this->_nbPin << "\n";
             throw std::runtime_error("Pin out of range");
         }
 
-        if (this->_links.find(pin) != this->_links.end()) {
-            if (this->_links[pin].component == &other && this->_links[pin].otherPin == otherPin)
-                return;
-            throw std::runtime_error("Pin already used."); // écraser la valeur peut être
+        try
+        {
+            IPin &pin = this->getPin(pinNumber);
+            pin.addLink(other, otherPinNumber);
+        }
+        catch(const nts::APinException& e)
+        {
+            throw e;
         }
 
-        this->_links[pin] = {&other, otherPin};
 
-        other.setLink(otherPin, *this, pin);
+        other.setLink(otherPinNumber, *this, pinNumber);
     }
 
 }

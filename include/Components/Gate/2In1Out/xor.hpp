@@ -1,6 +1,6 @@
-#ifndef XOR_HPP_
-#define XOR_HPP_
-#include "AComponent.hpp"
+#ifndef GATE_XOR_HPP_
+#define GATE_XOR_HPP_
+#include "Components/AComponent.hpp"
 
 namespace nts
 {

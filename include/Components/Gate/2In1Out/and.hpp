@@ -1,6 +1,6 @@
-#ifndef AND_HPP_
-#define AND_HPP_
-#include "AComponent.hpp"
+#ifndef GATE_AND_HPP_
+#define GATE_AND_HPP_
+#include "Components/AComponent.hpp"
 
 namespace nts
 {

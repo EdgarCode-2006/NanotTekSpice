@@ -4,6 +4,8 @@
 #include "IComponent.hpp"
 #include <string>
 #include <map>
+#include "nts.hpp"
+#include "Pin/APin.hpp"
 
 namespace nts {
     
@@ -17,15 +19,14 @@ namespace nts {
             const std::string getName(void) const override {
                 return this->_name;
             };
+            IPin &getPin(const std::size_t pinNumber) const;
+            IPin &operator[](const std::size_t pinNumber) const {
+                return this->getPin(pinNumber);
+            };
         protected:
             std::string _name;
             std::size_t _nbPin;
-            struct Link {
-                nts::IComponent *component;
-                std::size_t otherPin;
-            };
-
-            std::map<std::size_t, Link> _links;
+            std::map<std::size_t, std::reference_wrapper<IPin>> _pins;
     };
 
 }

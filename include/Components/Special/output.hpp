@@ -1,6 +1,6 @@
 #ifndef OUTPUT_HPP_
 #define OUTPUT_HPP_
-#include "AComponent.hpp"
+#include "Components/AComponent.hpp"
 
 namespace nts {
     class OutputComponent : public AComponent {

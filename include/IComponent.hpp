@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <string>
+#include "IPin.hpp"
 
 namespace nts
 {
@@ -25,6 +26,10 @@ namespace nts
             virtual void setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin) = 0;
 
             virtual const std::string getName(void) const = 0;
+
+            virtual IPin &getPin(const std::size_t pinNumber) const = 0; // pins can be fetched from index directly
+
+            virtual IPin &operator[](const std::size_t pinNumber) const = 0; // shorthand for getPin.
     };
 }
 

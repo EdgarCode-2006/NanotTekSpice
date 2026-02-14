@@ -1,6 +1,6 @@
 #ifndef TRUE_HPP_
 #define TRUE_HPP_
-#include "AComponent.hpp"
+#include "Components/AComponent.hpp"
 
 namespace nts {
     class TrueComponent : public AComponent {

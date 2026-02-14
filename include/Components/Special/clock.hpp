@@ -1,6 +1,6 @@
 #ifndef CLOCK_HPP_
 #define CLOCK_HPP_
-#include "AComponent.hpp"
+#include "Components/AComponent.hpp"
 
 namespace nts {
     class ClockComponent : public AComponent {

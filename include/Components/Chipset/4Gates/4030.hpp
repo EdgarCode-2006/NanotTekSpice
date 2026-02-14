@@ -1,3 +1,3 @@
-#ifndef XOR_GATE_HPP_
-#define XOR_GATE_HPP_
+#ifndef XOR_CHIP_HPP_
+#define XOR_CHIP_HPP_
 #endif
