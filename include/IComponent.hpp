@@ -7,7 +7,7 @@
 
 namespace nts
 {
-    enum Tristate
+    enum class Tristate
     {
         Undefined = (-true),
         True = 1,
@@ -31,6 +31,16 @@ namespace nts
 
             virtual IPin &operator[](const std::size_t pinNumber) const = 0; // shorthand for getPin.
     };
+
+    Tristate andGate(Tristate a, Tristate b);
+    Tristate orGate(Tristate a, Tristate b);
+    Tristate xorGate(Tristate a, Tristate b);
+    Tristate notGate(Tristate a);
+
+    Tristate operator&&(Tristate a, Tristate b) {return andGate(a, b);};
+    Tristate operator||(Tristate a, Tristate b) {return orGate(a, b);};
+    Tristate operator^(Tristate a, Tristate b) {return xorGate(a, b);};
+    Tristate operator!(Tristate a) {return notGate(a);};
 }
 
 
