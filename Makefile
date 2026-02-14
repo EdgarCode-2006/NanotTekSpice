@@ -13,7 +13,6 @@ SRC_CORE    =   src/Parser.cpp	\
 				src/Components/AComponent.cpp	\
 				src/Simulator.cpp \
 
-
 SRC_MAIN    =   src/main.cpp
 
 SRC_TESTS   =   tests/unit_tests.cpp
