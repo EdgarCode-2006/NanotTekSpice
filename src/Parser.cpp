@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include <string>
 #include <sstream>
+#include "Pin/APin.hpp"
 
 std::string trimWhiteSpaces(const std::string &line)
 {
@@ -144,6 +145,12 @@ void Parser::parseLink(const std::string &line) {
     if (firstComponent == this->_sim._components.end() || secondComponent == this->_sim._components.end()) 
             throw std::runtime_error("Name not found.");
 
-    firstComponent->second->setLink(pin1, *(secondComponent->second), pin2);
-    
+    try
+    {
+        firstComponent->second->setLink(pin1, *(secondComponent->second), pin2);
+    } catch(const nts::APinException& e) {
+        throw e;
+    } catch (...) {
+        throw "Parser exception.";
+    }
 }

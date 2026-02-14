@@ -9,7 +9,7 @@ namespace nts {
         };
     
         if (other[otherPin].getType() == INPUT) {
-            throw APinException("Cannot connect output pin to output pin.");
+            throw APinException("Cannot connect input pin to input pin.");
         }
         if (this->_links.size() >= 1) {
             throw APinException("Too many links to input pin type.");
