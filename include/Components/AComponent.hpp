@@ -2,10 +2,9 @@
 #define ACOMPONENT_HPP_
 
 #include "IComponent.hpp"
+#include <memory>
 #include <string>
 #include <map>
-#include "nts.hpp"
-#include "Pin/APin.hpp"
 
 namespace nts {
     
@@ -19,14 +18,14 @@ namespace nts {
             const std::string getName(void) const override {
                 return this->_name;
             };
-            IPin &getPin(const std::size_t pinNumber) const;
-            IPin &operator[](const std::size_t pinNumber) const {
+            IPin &getPin(const std::size_t pinNumber) const override;
+            IPin &operator[](const std::size_t pinNumber) const override {
                 return this->getPin(pinNumber);
             };
         protected:
             std::string _name;
             std::size_t _nbPin;
-            std::map<std::size_t, std::reference_wrapper<IPin>> _pins;
+            std::map<std::size_t, std::unique_ptr<IPin>> _pins;
     };
 
 }

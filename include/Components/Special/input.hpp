@@ -5,7 +5,7 @@
 namespace nts {
     class InputComponent : public AComponent {
         public:
-            InputComponent(const std::string &name) : AComponent(name, 1) {};
+            InputComponent(const std::string &name);
             void simulate(std::size_t) override {};
             nts::Tristate compute(std::size_t) override { return nts::Undefined; };
     };

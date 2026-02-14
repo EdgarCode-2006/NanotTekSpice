@@ -1,5 +1,6 @@
 #include "Parser.hpp"
 #include <cstddef>
+#include <exception>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
@@ -149,8 +150,11 @@ void Parser::parseLink(const std::string &line) {
     {
         firstComponent->second->setLink(pin1, *(secondComponent->second), pin2);
     } catch(const nts::APinException& e) {
-        throw e;
+        throw std::runtime_error(e.what());
+    
+    } catch (const std::exception &e) {
+        throw std::runtime_error(e.what());  
     } catch (...) {
-        throw "Parser exception.";
+        throw std::runtime_error("Parser exception.");
     }
 }

@@ -13,6 +13,12 @@ add_executable(nanotekspice
     src/Components/AComponent.cpp
     src/Pin/PinTypes/inputPin.cpp
     src/Pin/PinTypes/outputPin.cpp
+    src/Components/Special/input.cpp
+    src/Components/Chipset/4Gates/4081.cpp
+    src/Components/Special/output.cpp
+    # src/Components/Special/true.cpp
+    # src/Components/Special/false.cpp
+    # src/Components/Special/clock.cpp
     src/main.cpp
 )
 

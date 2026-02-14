@@ -1,6 +1,6 @@
 #ifndef IPIN_HPP_
 #define IPIN_HPP_
-#include <string>
+#include <cstddef>
 
 namespace nts {
 
@@ -14,7 +14,7 @@ namespace nts {
         public:
             virtual ~IPin() = default;
 
-            virtual const std::string getName() const noexcept = 0;
+            virtual std::size_t getName() const noexcept = 0;
 
             virtual nts::PinType getType() const noexcept = 0;
 

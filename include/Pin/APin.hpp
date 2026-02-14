@@ -1,5 +1,6 @@
 #ifndef APIN_HPP_
 #define APIN_HPP_
+#include <cstddef>
 #include <string>
 #include "nts.hpp"
 #include "IPin.hpp"
@@ -8,14 +9,14 @@
 namespace nts {
     class APin : public IPin {
         public:
-            APin(const std::string &name, const nts::PinType type) : _name(name), _type(type) {};
+            APin(const std::size_t pinName, const nts::PinType type) : _pinName(pinName), _type(type) {};
 
-            const std::string getName() const noexcept {return this->_name;};
-            nts::PinType getType() const noexcept {return this->_type;};
+            std::size_t getName() const noexcept override {return this->_pinName;};
+            nts::PinType getType() const noexcept override {return this->_type;};
             virtual void addLink(IComponent& other, const std::size_t otherPin) override = 0;
 
         protected:
-            std::string _name;
+            std::size_t _pinName;
             nts::PinType _type;
             std::list<Link> _links; // links from this pin to others.
             // link = {Component ref, size_t otherPin}
