@@ -1,9 +1,12 @@
 #include "Parser.hpp"
 #include <cstddef>
+#include <exception>
 #include <fstream>
+#include <iostream>
 #include <stdexcept>
 #include <string>
 #include <sstream>
+#include "Pin/APin.hpp"
 
 std::string trimWhiteSpaces(const std::string &line)
 {
@@ -62,7 +65,7 @@ void Parser::parseFile(const std::string &filename) {
         else if (this->_state == LINK)
             this->parseLink(line);
         else
-            throw std::runtime_error("Syntax error."); // same
+            throw std::runtime_error("Invalid syntax."); // same
     }
 
     if (isChipset == false)
@@ -74,12 +77,81 @@ void Parser::parseFile(const std::string &filename) {
 
 
 void Parser::parseChipset(const std::string &line) {
-    // Factory
-    (void)line;
+    std::stringstream ss(line);
+    std::string type;
+    std::string name;
+    std::string extra;
+
+    if (!(ss >> type >> name))
+        throw std::runtime_error("Invalid syntax.");
+    if (ss >> extra)
+        throw std::runtime_error("Invalid syntax.");
+    try {
+        this->_sim.addComponent(name, this->facto.createComponent(type, name));
+    } catch (...) {
+        throw std::runtime_error("Factory error.");
+    }
+}
+
+std::pair<std::string, std::size_t> Parser::splitLink(const std::string &link)
+{
+    auto pos = link.find(':');
+
+    if (pos == std::string::npos)
+        throw std::runtime_error("Invalid link format: missing ':'");
+
+    std::string name = link.substr(0, pos);
+    std::string pinStr = link.substr(pos + 1);
+
+    if (name.empty() || pinStr.empty())
+        throw std::runtime_error("Invalid link format: empty name or pin.");
+
+    std::size_t pin;
+
+    try {
+        pin = std::stoul(pinStr);
+    } catch (...) {
+        throw std::runtime_error("Invalid pin number.");
+    }
+
+    //Factory
+
+    return {name, pin};
 }
 
 
 void Parser::parseLink(const std::string &line) {
-    // setLink
-    (void)line;
+    std::stringstream ss(line);
+
+    std::string link1;
+    std::string link2;
+    std::string extra;
+
+
+    if (!(ss >> link1 >> link2))
+        throw std::runtime_error("Invalid syntax.");
+    if (ss >> extra)
+        throw std::runtime_error("Invalid syntax.");
+    
+    auto [name1, pin1] = splitLink(link1);
+    auto [name2, pin2] = splitLink(link2);
+
+
+    auto firstComponent = this->_sim.getComponent(name1);
+    auto secondComponent = this->_sim.getComponent(name2);
+
+    if (firstComponent == nullptr || secondComponent == nullptr) 
+            throw std::runtime_error("Name not found.");
+
+    try
+    {
+        firstComponent->setLink(pin1, *(secondComponent), pin2);
+    } catch(const nts::APinException& e) {
+        throw std::runtime_error(e.what());
+    
+    } catch (const std::exception &e) {
+        throw std::runtime_error(e.what());  
+    } catch (...) {
+        throw std::runtime_error("Parser exception.");
+    }
 }

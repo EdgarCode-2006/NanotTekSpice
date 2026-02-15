@@ -1,0 +1,3 @@
+#ifndef JOHNSON_DECODE_HPP_
+#define JOHNSON_DECODE_HPP_
+#endif

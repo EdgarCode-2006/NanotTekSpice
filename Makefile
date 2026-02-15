@@ -6,7 +6,12 @@
 
 NAME        =   nanotekspice
 
-SRC_CORE    =   src/Parser.cpp
+SRC_CORE    =   src/Parser.cpp	\
+				src/Pin/PinTypes/inputPin.cpp \
+				src/Pin/PinTypes/outputPin.cpp \
+				src/Factory.cpp	\
+				src/Components/AComponent.cpp	\
+				src/Simulator.cpp \
 
 SRC_MAIN    =   src/main.cpp
 
@@ -16,7 +21,7 @@ OBJ         =   $(SRC_CORE:.cpp=.o) $(SRC_MAIN:.cpp=.o)
 
 CXX         =   g++
 CXXFLAGS    =   -std=c++20 -Wall -Wextra -Werror
-CPPFLAGS    =   -I./include -lsfml-graphics -lsfml-window -lsfml-system
+CPPFLAGS    =   -I./include
 TESTFLAGS   =   -lcriterion --coverage
 LDFLAGS     =   -lncurses
 

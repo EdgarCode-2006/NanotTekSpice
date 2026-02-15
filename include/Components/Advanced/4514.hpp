@@ -1,0 +1,3 @@
+#ifndef FOUR_BIT_DECODER_HPP_
+#define FOUR_BIT_DECODER_HPP_
+#endif
