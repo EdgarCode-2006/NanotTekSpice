@@ -6,7 +6,7 @@
 namespace nts {
     class ComponentTrue : public InputType {
         public:
-            ComponentTrue(const std::string &name) : InputType(name, Tristate::True) {};
+            ComponentTrue(const std::string &name);
             void simulate(std::size_t tick) override {(void)tick;};
     };
 }

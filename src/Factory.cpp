@@ -12,12 +12,24 @@
 
 Factory::Factory()
 {
+    // Special
     this->_fMap["input"] = [](const std::string &name) {
         return std::make_unique<nts::ComponentInput>(name);
     };
     this->_fMap["output"] = [](const std::string &name) {
         return std::make_unique<nts::ComponentOutput>(name);
     };
+    this->_fMap["true"] = [](const std::string &name) {
+        return std::make_unique<nts::ComponentTrue>(name);
+    };
+    this->_fMap["false"] = [](const std::string &name) {
+        return std::make_unique<nts::ComponentFalse>(name);
+    };
+    this->_fMap["clock"] = [](const std::string &name) {
+        return std::make_unique<nts::ComponentClock>(name);
+    };
+
+    // Chipsets
     this->_fMap["4081"] = [](const std::string &name) {
         return std::make_unique<nts::Component4081>(name);
     };
@@ -33,10 +45,11 @@ Factory::Factory()
     this->_fMap["4001"] = [](const std::string &name) {
         return std::make_unique<nts::Component4001>(name);
     };
-
     this->_fMap["4069"] = [](const std::string &name) {
         return std::make_unique<nts::Component4069>(name);
     };
+
+    // Gates
     this->_fMap["xor"] = [](const std::string &name) {
         return std::make_unique<nts::ComponentXor>(name);
     };

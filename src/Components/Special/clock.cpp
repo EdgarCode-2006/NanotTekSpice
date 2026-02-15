@@ -9,9 +9,9 @@ namespace nts {
 
     void ComponentClock::simulate(std::size_t)
     {
-        if (this->_state == Tristate::False)
-            this->_state = Tristate::True;
+        if (this->_value == Tristate::False)
+            this->_value = Tristate::True;
         else
-            this->_state = Tristate::False;
+            this->_value = Tristate::False;
     }
 }
