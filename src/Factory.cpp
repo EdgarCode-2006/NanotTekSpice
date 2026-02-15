@@ -1,7 +1,11 @@
 #include "Factory.hpp"
+#include "Components/Chipset/4Gates/4011.hpp"
+#include "Components/Chipset/4Gates/4030.hpp"
+#include "Components/Chipset/4Gates/4071.hpp"
 #include "Components/Chipset/4Gates/4081.hpp"
 
 #include "Components/Chipset/4Gates/4Gates.hpp"
+#include "Components/Chipset/6Gates/4069.hpp"
 #include "Components/Comps.hpp"
 
 
@@ -15,6 +19,21 @@ Factory::Factory()
     };
     this->_fMap["4081"] = [](const std::string &name) {
         return std::make_unique<nts::Component4081>(name);
+    };
+    this->_fMap["4071"] = [](const std::string &name) {
+        return std::make_unique<nts::Component4071>(name);
+    };
+    this->_fMap["4030"] = [](const std::string &name) {
+        return std::make_unique<nts::Component4030>(name);
+    };
+    // this->_fMap["4011"] = [](const std::string &name) {
+    //     return std::make_unique<nts::Component4011>(name);
+    // };
+    // this->_fMap["4001"] = [](const std::string &name) {
+    //     return std::make_unique<nts::Component4001>(name);
+    // };
+    this->_fMap["4069"] = [](const std::string &name) {
+        return std::make_unique<nts::Component4069>(name);
     };
     this->_fMap["and"] = [](const std::string &name) {
         return std::make_unique<nts::AndComponent>(name);
