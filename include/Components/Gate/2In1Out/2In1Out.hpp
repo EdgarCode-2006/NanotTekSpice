@@ -14,7 +14,7 @@ namespace nts {
 
             void simulate(std::size_t tick) override;
 
-            nts::Tristate compute(std::size_t pin) override;
+            nts::Tristate compute(std::size_t pin, std::size_t tick) override;
     
         private:
             Func _func;

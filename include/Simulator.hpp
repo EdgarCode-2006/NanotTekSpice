@@ -31,7 +31,7 @@ class Simulator {
     private:
         bool setValue(std::string &line);
         std::map<std::string, std::unique_ptr<nts::IComponent>> _components;
-        using commandFunc = void (Simulator::*)(); // members functions
+        using commandFunc = void (Simulator::*)();
         std::unordered_map<std::string, commandFunc> _mapFunction;
         std::size_t _tick = 0;
 };

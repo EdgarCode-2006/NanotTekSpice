@@ -1,5 +1,6 @@
 #include "Pin/PinTypes/outputPin.hpp"
 #include "IComponent.hpp"
+#include <iostream>
 
 namespace nts
 {
@@ -17,5 +18,11 @@ namespace nts
             throw APinException("Cannot connect output pin to output pin.");
         }
         this->_links.push_back(newLink);
+    }
+
+    nts::Tristate OutputPin::compute(std::size_t tick)
+    {
+        (void)tick;
+        return this->_value;
     }
 }

@@ -9,6 +9,7 @@ namespace nts {
         public:
             OutputPin(const std::size_t pinName) : APin{pinName, OUTPUT} {};
             void addLink(nts::IComponent& other, const std::size_t otherPin) override;
+            nts::Tristate compute(std::size_t tick) override;
     };
 }
 #endif

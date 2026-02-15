@@ -1,6 +1,7 @@
 #include "Components/AComponent.hpp"
 #include "Pin/APin.hpp"
 #include <stdexcept>
+#include <iostream>
 
 namespace nts {
     IPin &AComponent::getPin(const std::size_t pinNumber) const {
@@ -32,4 +33,14 @@ namespace nts {
         other.setLink(otherPinNumber, *this, pinNumber);
     }
 
+    Tristate AComponent::computeComponent(std::size_t pin, std::size_t tick)
+    {
+        if (this->_tick == tick) {
+            auto it = this->_pins.find(pin);
+            return it == this->_pins.end() ? Tristate::Undefined : this->_pins[pin]->getCachedValue(); 
+        }
+        this->_tick = tick;
+        this->compute(pin, tick);
+        return this->_pins[pin]->compute(tick);
+    }
 }

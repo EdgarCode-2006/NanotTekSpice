@@ -5,10 +5,8 @@
 namespace nts {
     class ComponentClock : public InputType {
         public:
-            ComponentClock(const std::string &name) : InputType(name, Tristate::Undefined) {};
+            ComponentClock(const std::string &name);
             void simulate(std::size_t) override;
-        private:
-            nts::Tristate _state;
     };
 }
 #endif

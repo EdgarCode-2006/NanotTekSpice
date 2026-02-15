@@ -6,7 +6,7 @@ namespace nts {
     class ComponentOutput : public OutputType {
         public:
             ComponentOutput(const std::string &name);
-            nts::Tristate compute(std::size_t) override;
+            nts::Tristate compute(std::size_t pin, std::size_t tick) override;
     };
 }
 #endif

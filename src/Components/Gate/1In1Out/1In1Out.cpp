@@ -9,11 +9,13 @@ namespace nts {
         this->_pins[2] = std::make_unique<OutputPin>(2);
     }
 
-    nts::Tristate Component1In1Out::compute(std::size_t pin) {
+    nts::Tristate Component1In1Out::compute(std::size_t pin, std::size_t tick) {
         if (pin == 2) {
-            return this->_func(this->_pins[1]->compute());
+            Tristate val = this->_func(this->_pins[1]->compute(tick));
+            this->_pins[pin]->setCachedValue(val);
+            return val;
         }
-        return this->_pins[pin]->compute();
+        return this->_pins[pin]->compute(tick);
     };
 
     void Component1In1Out::simulate(std::size_t tick) {

@@ -6,11 +6,8 @@ namespace nts {
     class ComponentInput : public InputType {
         public:
             ComponentInput(const std::string &name);
-            void setValue(Tristate val) {this->_nextValue = val;};
             void simulate(std::size_t tick) override;
-
-        private:
-            Tristate _nextValue;
+            nts::Tristate compute(std::size_t pin, std::size_t tick) override;
     };
 }
 #endif

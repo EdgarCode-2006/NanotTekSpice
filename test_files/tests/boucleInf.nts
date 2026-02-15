@@ -1,0 +1,9 @@
+.chipsets:
+input in_01
+input in_02
+output out_03
+4001 gate
+
+.links:
+out_03:1 gate:1
+gate:3 gate:2
