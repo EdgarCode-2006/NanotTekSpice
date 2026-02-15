@@ -32,11 +32,21 @@ Factory::Factory()
     // this->_fMap["4001"] = [](const std::string &name) {
     //     return std::make_unique<nts::Component4001>(name);
     // };
+
     this->_fMap["4069"] = [](const std::string &name) {
         return std::make_unique<nts::Component4069>(name);
     };
+    this->_fMap["xor"] = [](const std::string &name) {
+        return std::make_unique<nts::ComponentXor>(name);
+    };
+    this->_fMap["or"] = [](const std::string &name) {
+        return std::make_unique<nts::ComponentOr>(name);
+    };
     this->_fMap["and"] = [](const std::string &name) {
-        return std::make_unique<nts::AndComponent>(name);
+        return std::make_unique<nts::ComponentAnd>(name);
+    };
+    this->_fMap["not"] = [](const std::string &name) {
+        return std::make_unique<nts::ComponentNot>(name);
     };
 }
 

@@ -16,12 +16,13 @@ add_executable(nanotekspice
     src/Components/Special/input.cpp
     src/Components/Special/output.cpp
     src/Tristate.cpp
-    src/Components/Gate/2In1Out/and.cpp
     src/Components/Chipset/4Gates/4Gates.cpp
     src/Components/Chipset/6Gates/6Gates.cpp
     # src/Components/Special/true.cpp
     # src/Components/Special/false.cpp
     # src/Components/Special/clock.cpp
+    src/Components/Gate/1In1Out/1In1Out.cpp
+    src/Components/Gate/2In1Out/2In1Out.cpp
     src/main.cpp
 )
 

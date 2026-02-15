@@ -13,4 +13,5 @@
         #include "Components/Gate/2In1Out/xor.hpp"
         #include "Components/Gate/2In1Out/or.hpp"
         #include "Components/Gate/1In1Out/not.hpp"
+
 #endif

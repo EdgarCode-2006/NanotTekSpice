@@ -30,7 +30,6 @@ namespace nts {
         this->_mapFunc[11] = {12, 13};
     };
 
-
     nts::Tristate Component4Gates::compute(std::size_t pin) {
         auto it = this->_mapFunc.find(pin);
 
