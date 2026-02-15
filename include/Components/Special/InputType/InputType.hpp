@@ -7,11 +7,12 @@ namespace nts
 {
     class InputType : public AComponent {
         public:
-            InputType(const std::string &name, Tristate value) : AComponent(name, 1), _value(value) {};
+            InputType(const std::string &name) : AComponent(name, 1) {};
             Tristate compute(std::size_t pin, std::size_t tick) override;
-
+            void setValue(Tristate val) {this->_nextValue = val;};
         protected:
-            Tristate _value;
+            Tristate _nextValue = Tristate::Undefined;
+            Tristate _value = Tristate::Undefined;
     };
 }
 

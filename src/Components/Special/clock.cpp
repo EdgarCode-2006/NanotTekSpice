@@ -2,7 +2,7 @@
 #include "Pin/PinTypes/outputPin.hpp"
 
 namespace nts {
-    ComponentClock::ComponentClock(const std::string &name) : InputType(name, Tristate::Undefined)
+    ComponentClock::ComponentClock(const std::string &name) : InputType(name)
     {
         this->_pins[1] = std::make_unique<OutputPin>(1);
     }

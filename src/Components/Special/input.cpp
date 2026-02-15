@@ -3,7 +3,7 @@
 #include <iostream>
 
 namespace nts {
-    ComponentInput::ComponentInput(const std::string &name) : InputType(name, Tristate::Undefined), _nextValue(Tristate::Undefined)
+    ComponentInput::ComponentInput(const std::string &name) : InputType(name)
     {
         this->_pins[1] = std::make_unique<OutputPin>(1);
     }

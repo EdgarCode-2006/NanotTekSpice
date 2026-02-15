@@ -5,8 +5,8 @@
         #include "Components/Special/InputType/input.hpp"
         #include "Components/Special/OutputType/output.hpp"
         #include "Components/Special/InputType/clock.hpp"
-        #include "Components/Special/InputType/true.hpp"
-        #include "Components/Special/InputType/false.hpp"
+        #include "Components/Special/ConstType/true.hpp"
+        #include "Components/Special/ConstType/false.hpp"
 
         // Gates
         #include "Components/Gate/2In1Out/and.hpp"
