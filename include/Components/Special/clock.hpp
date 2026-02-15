@@ -7,7 +7,7 @@ namespace nts {
         public:
             ClockComponent(const std::string &name) : AComponent(name, 1) {};
             void simulate(std::size_t) override;
-            nts::Tristate compute(std::size_t) override { return nts::Undefined; };
+            nts::Tristate compute(std::size_t) override { return nts::Tristate::Undefined; };
         private:
             nts::Tristate _state;
     };

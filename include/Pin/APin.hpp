@@ -14,7 +14,7 @@ namespace nts {
             std::size_t getName() const noexcept override {return this->_pinName;};
             nts::PinType getType() const noexcept override {return this->_type;};
             virtual void addLink(IComponent& other, const std::size_t otherPin) override = 0;
-
+            nts::Tristate compute() override { return nts::Tristate::Undefined; }
         protected:
             std::size_t _pinName;
             nts::PinType _type;

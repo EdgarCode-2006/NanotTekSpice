@@ -7,7 +7,7 @@ namespace nts {
         public:
             FalseComponent(const std::string &name) : AComponent(name, 1) {};
             void simulate(std::size_t) override {};
-            nts::Tristate compute(std::size_t) override { return nts::False; };
+            nts::Tristate compute(std::size_t) override { return nts::Tristate::False; };
 
     };
 }

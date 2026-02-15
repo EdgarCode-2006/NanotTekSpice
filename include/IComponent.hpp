@@ -4,15 +4,9 @@
 #include <cstddef>
 #include <string>
 #include "IPin.hpp"
-
+#include "nts.hpp"
 namespace nts
 {
-    enum class Tristate
-    {
-        Undefined = (-true),
-        True = 1,
-        False = 0
-    };
 
     class IComponent
     {
@@ -37,10 +31,10 @@ namespace nts
     Tristate xorGate(Tristate a, Tristate b);
     Tristate notGate(Tristate a);
 
-    Tristate operator&&(Tristate a, Tristate b) {return andGate(a, b);};
-    Tristate operator||(Tristate a, Tristate b) {return orGate(a, b);};
-    Tristate operator^(Tristate a, Tristate b) {return xorGate(a, b);};
-    Tristate operator!(Tristate a) {return notGate(a);};
+    inline Tristate operator&&(Tristate a, Tristate b) {return andGate(a, b);};
+    inline Tristate operator||(Tristate a, Tristate b) {return orGate(a, b);};
+    inline Tristate operator^(Tristate a, Tristate b) {return xorGate(a, b);};
+    inline Tristate operator!(Tristate a) {return notGate(a);};
 }
 
 

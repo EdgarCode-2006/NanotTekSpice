@@ -1,4 +1,5 @@
 #include "Pin/PinTypes/inputPin.hpp"
+#include "IComponent.hpp"
 
 namespace nts {
     void InputPin::addLink(nts::IComponent& other, std::size_t otherPin)
@@ -17,5 +18,14 @@ namespace nts {
         if (other[otherPin].getType() == INPUT)
             throw APinException("Cannot connect input pin to input pin.");
         this->_links.push_back(newLink);
+    }
+    
+    nts::Tristate InputPin::compute()
+    {
+        if (this->_links.empty())
+            return nts::Tristate::Undefined;
+
+        auto &link = this->_links.front();
+        return link.comp.get().compute(link.otherPin);
     }
 }

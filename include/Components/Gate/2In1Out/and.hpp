@@ -1,13 +1,16 @@
-#ifndef GATE_AND_HPP_
-#define GATE_AND_HPP_
+#ifndef AND_COMPONENT_HPP_
+#define AND_COMPONENT_HPP_
+
 #include "Components/AComponent.hpp"
 
-namespace nts
-{
-    class ComponentAnd : public AComponent {
-        ComponentAnd(const std::string &name);
-        void simulate(std::size_t) override {};
-        nts::Tristate compute(std::size_t) override;
+namespace nts {
+    class AndComponent : public AComponent {
+        public:
+            AndComponent(const std::string &name);
+            ~AndComponent() override = default;
+
+            void simulate(std::size_t tick) override;
+            nts::Tristate compute(std::size_t pin) override;
     };
 }
 

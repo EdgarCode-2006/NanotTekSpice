@@ -8,7 +8,7 @@ namespace nts
         public:
             Component4069(const std::string &name) : AComponent(name, 14) {};
             void simulate(std::size_t) override {}
-            nts::Tristate compute(std::size_t) override { return nts::Undefined; }
+            nts::Tristate compute(std::size_t) override { return nts::Tristate::Undefined; }
     };
 }
 #endif

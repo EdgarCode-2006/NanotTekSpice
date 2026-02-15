@@ -16,6 +16,9 @@ add_executable(nanotekspice
     src/Components/Special/input.cpp
     src/Components/Chipset/4Gates/4081.cpp
     src/Components/Special/output.cpp
+    src/Tristate.cpp
+    src/Components/Gate/2In1Out/and.cpp
+    src/Components/Chipset/4Gates/4Gates.cpp
     # src/Components/Special/true.cpp
     # src/Components/Special/false.cpp
     # src/Components/Special/clock.cpp

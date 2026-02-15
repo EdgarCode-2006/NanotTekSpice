@@ -1,6 +1,7 @@
 #ifndef IPIN_HPP_
 #define IPIN_HPP_
 #include <cstddef>
+#include "nts.hpp"
 
 namespace nts {
 
@@ -19,6 +20,7 @@ namespace nts {
             virtual nts::PinType getType() const noexcept = 0;
 
             virtual void addLink(IComponent& other, const std::size_t otherPin) = 0;
+            virtual nts::Tristate compute() = 0;
     };
 }
 

@@ -1,6 +1,9 @@
 #include "Factory.hpp"
 #include "Components/Chipset/4Gates/4081.hpp"
+
+#include "Components/Chipset/4Gates/4Gates.hpp"
 #include "Components/Comps.hpp"
+
 
 Factory::Factory()
 {
@@ -12,6 +15,9 @@ Factory::Factory()
     };
     this->_fMap["4081"] = [](const std::string &name) {
         return std::make_unique<nts::Component4081>(name);
+    };
+    this->_fMap["and"] = [](const std::string &name) {
+        return std::make_unique<nts::AndComponent>(name);
     };
 }
 

@@ -7,7 +7,7 @@ namespace nts {
         public:
             OutputComponent(const std::string &name);
             void simulate(std::size_t) override {};
-            nts::Tristate compute(std::size_t) override { return nts::Undefined; };
+            nts::Tristate compute(std::size_t) override { return nts::Tristate::Undefined; };
 
     };
 }
