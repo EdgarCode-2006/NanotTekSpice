@@ -86,7 +86,6 @@ void Parser::parseChipset(const std::string &line) {
         throw std::runtime_error("Invalid syntax.");
     if (ss >> extra)
         throw std::runtime_error("Invalid syntax.");
-    std::cout << "Type : " + type + " Name : " + name << "\n";
     try {
         this->_sim.addComponent(name, this->facto.createComponent(type, name));
     } catch (...) {
@@ -137,8 +136,6 @@ void Parser::parseLink(const std::string &line) {
     auto [name1, pin1] = splitLink(link1);
     auto [name2, pin2] = splitLink(link2);
 
-    std::cout << "Name link: " << name1 << " Pin: " << pin1 << "\n";
-    std::cout << "Name link: " << name2 << " Pin: " << pin2 << "\n";
 
     auto firstComponent = this->_sim.getComponent(name1);
     auto secondComponent = this->_sim.getComponent(name2);
