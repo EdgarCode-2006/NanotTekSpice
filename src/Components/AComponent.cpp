@@ -40,6 +40,7 @@ namespace nts {
             return it == this->_pins.end() ? Tristate::Undefined : this->_pins[pin]->getCachedValue(); 
         }
         this->_tick = tick;
+        this->compute(pin, tick);
         return this->_pins[pin]->compute(tick);
     }
 }

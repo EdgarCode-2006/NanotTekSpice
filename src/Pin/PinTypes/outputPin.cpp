@@ -19,4 +19,10 @@ namespace nts
         }
         this->_links.push_back(newLink);
     }
+
+    nts::Tristate OutputPin::compute(std::size_t tick)
+    {
+        (void)tick;
+        return this->_value;
+    }
 }
