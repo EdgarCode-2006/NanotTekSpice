@@ -1,7 +1,7 @@
 #include "IComponent.hpp"
 
 namespace nts {
-    Tristate andGate(Tristate a, Tristate b)
+    Tristate operator&&(Tristate a, Tristate b)
     {
         if (a == Tristate::False || b == Tristate::False)
             return Tristate::False;
@@ -10,7 +10,7 @@ namespace nts {
         return Tristate::True;
     }
 
-    Tristate orGate(Tristate a, Tristate b)
+    Tristate operator||(Tristate a, Tristate b)
     {
         if (a == Tristate::True || b == Tristate::True)
             return Tristate::True;
@@ -21,7 +21,7 @@ namespace nts {
         return Tristate::False;
     }
 
-    Tristate xorGate(Tristate a, Tristate b)
+    Tristate operator^(Tristate a, Tristate b)
     {
         if (a == Tristate::Undefined || b == Tristate::Undefined)
             return Tristate::Undefined;
@@ -32,7 +32,7 @@ namespace nts {
         return Tristate::True;
     }
 
-    Tristate notGate(Tristate a)
+    Tristate operator!(Tristate a)
     {
         if (a == Tristate::Undefined)
             return Tristate::Undefined;

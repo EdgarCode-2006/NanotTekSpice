@@ -6,7 +6,7 @@ namespace nts
 {
     class Component4011 : public Component4Gates {
         public:
-            // Component4011(const std::string &name) : Component4Gates(name, ) {};
+            Component4011(const std::string &name) : Component4Gates(name, nandGate) {};
             // nts::Tristate compute(std::size_t) override { return nts::Tristate::Undefined; }
     };
 }
