@@ -112,13 +112,13 @@ void Simulator::display() {
         nts::IComponent* comp = it.second.get();
 
         if (dynamic_cast<nts::ComponentInput*>(comp)) // do a getType
-            std::cout << "  " << it.first << ": " << comp->compute(1) << "\n";
+            std::cout << "  " << it.first << ": " << comp->computeComponent(1, _tick) << "\n";
     }
 
     std::cout << "output(s):" << std::endl;
     for (auto &it : _components) {
         nts::IComponent* comp = it.second.get();
         if (dynamic_cast<nts::ComponentOutput*>(comp)) // do a getType
-            std::cout << "  " << it.first << ": " << comp->compute(1) << "\n";
+            std::cout << "  " << it.first << ": " << comp->computeComponent(1, _tick) << "\n";
     }
 }

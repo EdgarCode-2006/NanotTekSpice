@@ -14,12 +14,15 @@ namespace nts {
             std::size_t getName() const noexcept override {return this->_pinName;};
             nts::PinType getType() const noexcept override {return this->_type;};
             virtual void addLink(IComponent& other, const std::size_t otherPin) override = 0;
-            nts::Tristate compute() override { return nts::Tristate::Undefined; }
+            virtual nts::Tristate compute(std::size_t tick) override = 0;
+
+            void setCachedValue(Tristate val) override {this->_value = val; };
+            Tristate getCachedValue() const override {return this->_value;};
         protected:
             std::size_t _pinName;
             nts::PinType _type;
             std::list<Link> _links; // links from this pin to others.
-            // link = {Component ref, size_t otherPin}
+            Tristate _value = Tristate::Undefined;
     };
 
     class APinException : public std::exception {

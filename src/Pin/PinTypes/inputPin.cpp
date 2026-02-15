@@ -20,12 +20,14 @@ namespace nts {
         this->_links.push_back(newLink);
     }
     
-    nts::Tristate InputPin::compute()
+    nts::Tristate InputPin::compute(size_t tick)
     {
         if (this->_links.empty())
             return nts::Tristate::Undefined;
 
         auto &link = this->_links.front();
-        return link.comp.get().compute(link.otherPin);
+        Tristate val = link.comp.get().computeComponent(link.otherPin, tick);
+        this->setCachedValue(val);
+        return val;
     }
 }

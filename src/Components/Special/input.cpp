@@ -1,6 +1,6 @@
 #include "Components/Special/InputType/input.hpp"
 #include "Pin/PinTypes/outputPin.hpp"
-
+#include <iostream>
 
 namespace nts {
     ComponentInput::ComponentInput(const std::string &name) : InputType(name, Tristate::Undefined), _nextValue(Tristate::Undefined)

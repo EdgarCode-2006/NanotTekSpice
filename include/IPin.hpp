@@ -20,7 +20,12 @@ namespace nts {
             virtual nts::PinType getType() const noexcept = 0;
 
             virtual void addLink(IComponent& other, const std::size_t otherPin) = 0;
-            virtual nts::Tristate compute() = 0;
+            virtual nts::Tristate compute(std::size_t tick) = 0;
+
+            virtual Tristate getCachedValue() const = 0;
+            virtual void setCachedValue(Tristate value) = 0;
+
+
     };
 }
 

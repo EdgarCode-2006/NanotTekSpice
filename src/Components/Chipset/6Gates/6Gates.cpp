@@ -37,13 +37,15 @@ namespace nts {
     };
 
 
-    nts::Tristate Component6Gates::compute(std::size_t pin) {
+    nts::Tristate Component6Gates::compute(std::size_t pin, std::size_t tick) {
         auto it = this->_mapFunc.find(pin);
 
         if (it == this->_mapFunc.end())
-            return this->_pins[pin]->compute();
+            return this->_pins[pin]->compute(tick);
         else {
-            return this->_func(this->_pins[it->second]->compute());
+            Tristate val =this->_func(this->_pins[it->second]->compute(tick));
+            this->_pins[pin]->setCachedValue(val);
+            return val;
         }
     };
 
