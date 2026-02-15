@@ -14,7 +14,7 @@ namespace nts {
             AComponent(const std::string &name, size_t nbPin) : _name{name}, _nbPin{nbPin} {};
             virtual ~AComponent() = default;
             virtual void simulate(std::size_t tick) override = 0;
-            virtual nts::Tristate compute(std::size_t pin, std::size_t tick) override = 0;
+            virtual nts::Tristate compute(std::size_t pin) override = 0;
             void setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin) override;
             const std::string getName(void) const override {
                 return this->_name;

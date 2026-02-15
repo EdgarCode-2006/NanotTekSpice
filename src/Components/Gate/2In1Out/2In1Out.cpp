@@ -11,7 +11,7 @@ namespace nts
         this->_pins[3] = std::make_unique<OutputPin>(3);
     }
 
-    nts::Tristate Component2In1Out::compute(std::size_t pin, std::size_t tick) {
+    nts::Tristate Component2In1Out::compute(std::size_t pin) {
         if (pin == 3) {
             return this->_func(this->_pins[1]->compute(), this->_pins[2]->compute());
         }

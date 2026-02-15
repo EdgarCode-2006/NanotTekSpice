@@ -2,7 +2,6 @@
 #define TWO_IN_ONE_OUT_HPP_
 #include "Components/AComponent.hpp"
 #include "nts.hpp"
-#include <unordered_map>
 
 namespace nts {
     
@@ -15,7 +14,7 @@ namespace nts {
 
             void simulate(std::size_t tick) override;
 
-            nts::Tristate compute(std::size_t pin, std::size_t tick) override;
+            nts::Tristate compute(std::size_t pin) override;
     
         private:
             Func _func;
