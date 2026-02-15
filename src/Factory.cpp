@@ -13,10 +13,10 @@
 Factory::Factory()
 {
     this->_fMap["input"] = [](const std::string &name) {
-        return std::make_unique<nts::InputComponent>(name);
+        return std::make_unique<nts::ComponentInput>(name);
     };
     this->_fMap["output"] = [](const std::string &name) {
-        return std::make_unique<nts::OutputComponent>(name);
+        return std::make_unique<nts::ComponentOutput>(name);
     };
     this->_fMap["4081"] = [](const std::string &name) {
         return std::make_unique<nts::Component4081>(name);
