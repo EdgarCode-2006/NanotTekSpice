@@ -19,10 +19,21 @@ class Simulator {
         Simulator &operator=(const Simulator &sim) = delete;
 
         void run();
-        std::map<std::string, std::unique_ptr<nts::IComponent>> _components;
+
+        void simulate();
+        void display();
+        void loop();
+
+        static void signalHandler(int signum);
+
+        void addComponent(const std::string &name, std::unique_ptr<nts::IComponent> component);
+        nts::IComponent *getComponent(const std::string &name) const;
     private:
         bool setValue(std::string &line);
-        std::unordered_map<std::string, std::string> _mapFunction;
+        std::map<std::string, std::unique_ptr<nts::IComponent>> _components;
+        using commandFunc = void (Simulator::*)(); // members functions
+        std::unordered_map<std::string, commandFunc> _mapFunction;
+        std::size_t _tick = 0;
 };
 
 #endif

@@ -9,10 +9,7 @@ namespace nts {
     }
     void ComponentInput::simulate(std::size_t tick)
     {
-        (void)tick;
-        if (this->_nextValue == Tristate::Undefined)
-            return;
-        this->_value = this->_nextValue;
-        this->_nextValue = Tristate::Undefined;
+        if (this->_nextValue != this->_value)
+            this->_value = this->_nextValue;
     }
 }

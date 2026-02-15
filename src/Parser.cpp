@@ -88,7 +88,7 @@ void Parser::parseChipset(const std::string &line) {
         throw std::runtime_error("Invalid syntax.");
     std::cout << "Type : " + type + " Name : " + name << "\n";
     try {
-        this->_sim._components[name] = this->facto.createComponent(type, name);
+        this->_sim.addComponent(name, this->facto.createComponent(type, name));
     } catch (...) {
         throw std::runtime_error("Factory error.");
     }
@@ -140,15 +140,15 @@ void Parser::parseLink(const std::string &line) {
     std::cout << "Name link: " << name1 << " Pin: " << pin1 << "\n";
     std::cout << "Name link: " << name2 << " Pin: " << pin2 << "\n";
 
-    auto firstComponent = this->_sim._components.find(name1);
-    auto secondComponent = this->_sim._components.find(name2);
+    auto firstComponent = this->_sim.getComponent(name1);
+    auto secondComponent = this->_sim.getComponent(name2);
 
-    if (firstComponent == this->_sim._components.end() || secondComponent == this->_sim._components.end()) 
+    if (firstComponent == nullptr || secondComponent == nullptr) 
             throw std::runtime_error("Name not found.");
 
     try
     {
-        firstComponent->second->setLink(pin1, *(secondComponent->second), pin2);
+        firstComponent->setLink(pin1, *(secondComponent), pin2);
     } catch(const nts::APinException& e) {
         throw std::runtime_error(e.what());
     

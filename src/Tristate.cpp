@@ -42,4 +42,12 @@ namespace nts {
 
         return Tristate::True;
     }
+    std::ostream &operator<<(std::ostream &os, Tristate v)
+    {
+        if (v == Tristate::True)
+            return os << "1";
+        if (v == Tristate::False)
+            return os << "0";
+        return os << "U";
+    }
 }
