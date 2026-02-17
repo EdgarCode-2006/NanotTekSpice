@@ -22,6 +22,7 @@ namespace nts {
             const std::string getName(void) const override {
                 return this->_name;
             };
+            virtual const std::string getType(void) const override { return "component"; };
             IPin &getPin(const std::size_t pinNumber) const override;
             IPin &operator[](const std::size_t pinNumber) const override {
                 return this->getPin(pinNumber);

@@ -1,6 +1,5 @@
 #include "Pin/PinTypes/outputPin.hpp"
 #include "IComponent.hpp"
-#include <iostream>
 
 namespace nts
 {

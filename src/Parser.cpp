@@ -34,6 +34,10 @@ std::string Parser::clean(const std::string &line) {
 
 
 void Parser::parseFile(const std::string &filename) {
+    auto dotPos = filename.rfind('.');
+    if (dotPos == std::string::npos || filename.substr(dotPos) != ".nts")
+        throw std::runtime_error("Invalid file extension.");
+
     std::ifstream file(filename);
     bool isChipset = false;
     bool isLink = false;

@@ -5,7 +5,6 @@
 #include "Components/Chipset/4Gates/4081.hpp"
 #include "Components/Chipset/4Gates/4001.hpp"
 
-#include "Components/Chipset/4Gates/4Gates.hpp"
 #include "Components/Chipset/6Gates/4069.hpp"
 #include "Components/Comps.hpp"
 
@@ -48,7 +47,6 @@ Factory::Factory()
     this->_fMap["4069"] = [](const std::string &name) {
         return std::make_unique<nts::Component4069>(name);
     };
-
     // Gates
     this->_fMap["xor"] = [](const std::string &name) {
         return std::make_unique<nts::ComponentXor>(name);
