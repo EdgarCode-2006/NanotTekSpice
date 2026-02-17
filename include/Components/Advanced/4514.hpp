@@ -8,8 +8,8 @@ namespace nts {
             Component4514(const std::string &name);
             ~Component4514() override = default;
 
-            void simulate(std::size_t tick) override {(void)tick;};
-            nts::Tristate compute(std::size_t pin, std::size_t tick) override;
+            // void simulate(std::size_t tick) override {(void)tick;};
+            // nts::Tristate compute(std::size_t pin, std::size_t tick) override;
     };
 }
 #endif

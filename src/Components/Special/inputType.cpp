@@ -4,7 +4,7 @@ namespace nts {
     Tristate InputType::compute(std::size_t pin, std::size_t tick)
     {
         (void)tick;
-        this->_pins[pin]->setCachedValue(this->_value);
+        (void)pin;
         return this->_value;
     }
 }

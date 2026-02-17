@@ -23,7 +23,8 @@ namespace nts {
             virtual nts::Tristate compute(std::size_t tick) = 0;
 
             virtual Tristate getCachedValue() const = 0;
-            virtual void setCachedValue(Tristate value) = 0;
+            virtual void setCachedValue(Tristate value, std::size_t tick) = 0;
+            virtual bool isCached(std::size_t tick) const = 0;
 
 
     };

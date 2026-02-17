@@ -21,7 +21,6 @@ namespace nts
 
     nts::Tristate OutputPin::compute(std::size_t tick)
     {
-        (void)tick;
-        return this->_value;
+        return this->_owner.compute(this->_pinName, tick);
     }
 }

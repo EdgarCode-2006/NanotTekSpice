@@ -1,6 +1,5 @@
 #ifndef TRUE_HPP_
 #define TRUE_HPP_
-#include "Components/AComponent.hpp"
 #include "Components/Special/ConstType/ConstType.hpp"
 
 namespace nts {

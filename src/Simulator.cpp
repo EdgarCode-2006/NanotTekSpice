@@ -84,8 +84,14 @@ void Simulator::run() {
 
 void Simulator::simulate() {
     this->_tick++;
+
     for (auto &comp : _components)
-        comp.second->simulate(this->_tick);
+        if (comp.second->getType() == "input")
+            comp.second->simulate(this->_tick);
+        
+    for (auto &comp : _components)
+        if (comp.second->getType() != "input")
+            comp.second->simulate(this->_tick);
 }
 
 void Simulator::loop() {

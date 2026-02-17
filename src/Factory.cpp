@@ -8,7 +8,6 @@
 #include "Components/Advanced/4008.hpp"
 #include "Components/Advanced/logger.hpp"
 
-#include "Components/Chipset/4Gates/4Gates.hpp"
 #include "Components/Chipset/6Gates/4069.hpp"
 #include "Components/Comps.hpp"
 

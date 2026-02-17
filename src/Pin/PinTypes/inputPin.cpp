@@ -27,7 +27,6 @@ namespace nts {
 
         auto &link = this->_links.front();
         Tristate val = link.comp.get().computeComponent(link.otherPin, tick);
-        this->setCachedValue(val);
         return val;
     }
 }
