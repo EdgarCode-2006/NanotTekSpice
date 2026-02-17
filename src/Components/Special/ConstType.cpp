@@ -13,5 +13,4 @@ namespace nts {
         this->_pins[pin]->setCachedValue(this->_value);
         return this->_value;
     };
-
 }
