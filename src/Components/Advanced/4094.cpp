@@ -3,5 +3,8 @@
 #include "Pin/PinTypes/outputPin.hpp"
 
 namespace nts {
-    
+    Component4094::Component4094(const std::string &name) : AComponent(name, 16)
+    {
+        
+    }
 }

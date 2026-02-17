@@ -3,5 +3,8 @@
 #include "Pin/PinTypes/outputPin.hpp"
 
 namespace nts {
-    
+    // RAM
+    Component4801::Component4801(const std::string &name) : AComponent(name, 24)
+    {
+    }
 }
