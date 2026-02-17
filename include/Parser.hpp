@@ -32,4 +32,13 @@ class Parser {
         Factory facto;
 };
 
+class ParserException : public std::exception {
+    public:
+        ParserException(const std::string& message) : message_(message) {}
+        const char* what() const throw() { return message_.c_str(); }
+
+    private:
+        std::string message_;
+};
+
 #endif

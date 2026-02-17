@@ -3,7 +3,6 @@
 #include <exception>
 #include <fstream>
 #include <iostream>
-#include <stdexcept>
 #include <string>
 #include <sstream>
 #include "Pin/APin.hpp"
@@ -36,14 +35,14 @@ std::string Parser::clean(const std::string &line) {
 void Parser::parseFile(const std::string &filename) {
     auto dotPos = filename.rfind('.');
     if (dotPos == std::string::npos || filename.substr(dotPos) != ".nts")
-        throw std::runtime_error("Invalid file extension.");
+        throw ParserException("Invalid file extension.");
 
     std::ifstream file(filename);
     bool isChipset = false;
     bool isLink = false;
 
     if (!file.is_open())
-        throw std::runtime_error("Cannot open file."); // faire notre popre classe
+        throw ParserException("Cannot open file."); // faire notre popre classe
 
     std::string line;
     
@@ -69,13 +68,13 @@ void Parser::parseFile(const std::string &filename) {
         else if (this->_state == LINK)
             this->parseLink(line);
         else
-            throw std::runtime_error("Invalid syntax."); // same
+            throw ParserException("Invalid syntax."); // same
     }
 
     if (isChipset == false)
-        throw std::runtime_error("Missing Chipset."); // same
+        throw ParserException("Missing Chipset."); // same
     if (isLink == false)
-        throw std::runtime_error("Missing Links."); // same
+        throw ParserException("Missing Links."); // same
 }
 
 
@@ -87,13 +86,13 @@ void Parser::parseChipset(const std::string &line) {
     std::string extra;
 
     if (!(ss >> type >> name))
-        throw std::runtime_error("Invalid syntax.");
+        throw ParserException("Invalid syntax.");
     if (ss >> extra)
-        throw std::runtime_error("Invalid syntax.");
+        throw ParserException("Invalid syntax.");
     try {
         this->_sim.addComponent(name, this->facto.createComponent(type, name));
     } catch (...) {
-        throw std::runtime_error("Factory error.");
+        throw ParserException("Factory error.");
     }
 }
 
@@ -102,20 +101,20 @@ std::pair<std::string, std::size_t> Parser::splitLink(const std::string &link)
     auto pos = link.find(':');
 
     if (pos == std::string::npos)
-        throw std::runtime_error("Invalid link format: missing ':'");
+        throw ParserException("Invalid link format: missing ':'");
 
     std::string name = link.substr(0, pos);
     std::string pinStr = link.substr(pos + 1);
 
     if (name.empty() || pinStr.empty())
-        throw std::runtime_error("Invalid link format: empty name or pin.");
+        throw ParserException("Invalid link format: empty name or pin.");
 
     std::size_t pin;
 
     try {
         pin = std::stoul(pinStr);
     } catch (...) {
-        throw std::runtime_error("Invalid pin number.");
+        throw ParserException("Invalid pin number.");
     }
 
     //Factory
@@ -133,9 +132,9 @@ void Parser::parseLink(const std::string &line) {
 
 
     if (!(ss >> link1 >> link2))
-        throw std::runtime_error("Invalid syntax.");
+        throw ParserException("Invalid syntax.");
     if (ss >> extra)
-        throw std::runtime_error("Invalid syntax.");
+        throw ParserException("Invalid syntax.");
     
     auto [name1, pin1] = splitLink(link1);
     auto [name2, pin2] = splitLink(link2);
@@ -145,17 +144,17 @@ void Parser::parseLink(const std::string &line) {
     auto secondComponent = this->_sim.getComponent(name2);
 
     if (firstComponent == nullptr || secondComponent == nullptr) 
-            throw std::runtime_error("Name not found.");
+            throw ParserException("Name not found.");
 
     try
     {
         firstComponent->setLink(pin1, *(secondComponent), pin2);
     } catch(const nts::APinException& e) {
-        throw std::runtime_error(e.what());
+        throw ParserException(e.what());
     
     } catch (const std::exception &e) {
-        throw std::runtime_error(e.what());  
+        throw ParserException(e.what());  
     } catch (...) {
-        throw std::runtime_error("Parser exception.");
+        throw ParserException("Parser exception.");
     }
 }

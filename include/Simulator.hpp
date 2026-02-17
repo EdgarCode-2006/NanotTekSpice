@@ -36,4 +36,13 @@ class Simulator {
         std::size_t _tick = 0;
 };
 
+class SimulatorException : public std::exception {
+    public:
+        SimulatorException(const std::string& message) : message_(message) {}
+        const char* what() const throw() { return message_.c_str(); }
+
+    private:
+        std::string message_;
+};
+
 #endif

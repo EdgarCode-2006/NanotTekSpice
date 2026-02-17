@@ -4,7 +4,6 @@
 #include <csignal>
 #include <iostream>
 #include <memory>
-#include <stdexcept>
 #include <string>
 
 static bool loopFlag = true;
@@ -40,7 +39,7 @@ bool Simulator::setValue(std::string &line) {
 
     auto it = this->_components.find(name);
     if (it == this->_components.end())
-        throw std::runtime_error("Error: Component name not found.");
+        throw SimulatorException("Error: Component name not found.");
 
     nts::IComponent *comp = it->second.get();
     if (comp->getType() == "input") {
@@ -77,7 +76,7 @@ void Simulator::run() {
         if (it != this->_mapFunction.end())
             (this->*(it->second))(); 
         else if (setValue(line) == false)
-            throw std::runtime_error("Command not found"); 
+            throw SimulatorException("Command not found"); 
         
         std::cout << "> ";
     }
