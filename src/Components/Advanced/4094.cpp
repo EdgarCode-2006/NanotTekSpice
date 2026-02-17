@@ -5,6 +5,18 @@
 namespace nts {
     Component4094::Component4094(const std::string &name) : AComponent(name, 16)
     {
-        
+        for (std::size_t i = 4; i <= 7; i++)
+            this->_pins[i] = std::make_unique<OutputPin>(i);
+
+        for (std::size_t i = 11; i <= 14; i++)
+            this->_pins[i] = std::make_unique<OutputPin>(i);
+
+        this->_pins[15] = std::make_unique<InputPin>(15); // enable
+        this->_pins[1] = std::make_unique<InputPin>(1); //strobe
+        this->_pins[2] = std::make_unique<InputPin>(2); // data
+        this->_pins[3] = std::make_unique<InputPin>(3); // clock
+
+        this->_pins[10] = std::make_unique<OutputPin>(10);
+        this->_pins[9] = std::make_unique<OutputPin>(9);
     }
 }
