@@ -36,10 +36,6 @@ add_executable(nanotekspice
     src/main.cpp
 )
 
-set_target_properties(nanotekspice PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}
-)
-
 target_include_directories(nanotekspice PRIVATE include)
 target_compile_options(nanotekspice PRIVATE -Wall -Wextra -Werror)
 
