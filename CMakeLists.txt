@@ -23,6 +23,16 @@ add_executable(nanotekspice
     src/Components/Chipset/6Gates/6Gates.cpp
     src/Components/Gate/1In1Out/1In1Out.cpp
     src/Components/Gate/2In1Out/2In1Out.cpp
+    src/Components/Advanced/4008.cpp
+    src/Components/Advanced/2716.cpp
+    src/Components/Advanced/4013.cpp
+    src/Components/Advanced/4017.cpp
+    src/Components/Advanced/4040.cpp
+    src/Components/Advanced/4094.cpp
+    src/Components/Advanced/4512.cpp
+    src/Components/Advanced/4514.cpp
+    src/Components/Advanced/4801.cpp
+    src/Components/Advanced/logger.cpp
     src/main.cpp
 )
 

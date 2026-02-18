@@ -1,6 +1,5 @@
 #ifndef GATE_XOR_HPP_
 #define GATE_XOR_HPP_
-#include "Components/AComponent.hpp"
 #include "Components/Gate/2In1Out/2In1Out.hpp"
 
 namespace nts {

@@ -10,6 +10,7 @@ namespace nts
             InputType(const std::string &name) : AComponent(name, 1) {};
             Tristate compute(std::size_t pin, std::size_t tick) override;
             void setValue(Tristate val) {this->_nextValue = val;};
+            const std::string getType(void) const override { return "input"; };
         protected:
             Tristate _nextValue = Tristate::Undefined;
             Tristate _value = Tristate::Undefined;

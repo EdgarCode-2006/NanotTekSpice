@@ -1,11 +1,9 @@
 #include "Simulator.hpp"
-#include "Components/Special/InputType/input.hpp"
-#include "Components/Special/OutputType/output.hpp"
+#include "Components/Special/InputType/InputType.hpp"
 #include "IComponent.hpp"
 #include <csignal>
 #include <iostream>
 #include <memory>
-#include <stdexcept>
 #include <string>
 
 static bool loopFlag = true;
@@ -41,13 +39,11 @@ bool Simulator::setValue(std::string &line) {
 
     auto it = this->_components.find(name);
     if (it == this->_components.end())
-        throw std::runtime_error("Error: Component name not found.");
+        throw SimulatorException("Error: Component name not found.");
 
     nts::IComponent *comp = it->second.get();
-
-    auto inputComp = dynamic_cast<nts::ComponentInput *>(comp); // do a getType
-    
-    if (inputComp) {
+    if (comp->getType() == "input") {
+        auto inputComp = static_cast<nts::InputType *>(comp);
         if (valueStr == "1")
             inputComp->setValue(nts::Tristate::True);
         else if (valueStr == "0")
@@ -58,7 +54,7 @@ bool Simulator::setValue(std::string &line) {
             return false;
         return true;
     }
-    return false; 
+    return false;
 }
 
 void Simulator::addComponent(const std::string &name, std::unique_ptr<nts::IComponent> component) {
@@ -80,7 +76,7 @@ void Simulator::run() {
         if (it != this->_mapFunction.end())
             (this->*(it->second))(); 
         else if (setValue(line) == false)
-            throw std::runtime_error("Command not found"); 
+            throw SimulatorException("Command not found"); 
         
         std::cout << "> ";
     }
@@ -88,8 +84,14 @@ void Simulator::run() {
 
 void Simulator::simulate() {
     this->_tick++;
+
     for (auto &comp : _components)
-        comp.second->simulate(this->_tick);
+        if (comp.second->getType() == "input")
+            comp.second->simulate(this->_tick);
+        
+    for (auto &comp : _components)
+        if (comp.second->getType() != "input")
+            comp.second->simulate(this->_tick);
 }
 
 void Simulator::loop() {
@@ -110,15 +112,14 @@ void Simulator::display() {
 
     for (auto &it : _components) {
         nts::IComponent* comp = it.second.get();
-
-        if (dynamic_cast<nts::ComponentInput*>(comp)) // do a getType
+        if (comp->getType() == "input")
             std::cout << "  " << it.first << ": " << comp->computeComponent(1, _tick) << "\n";
     }
 
     std::cout << "output(s):" << std::endl;
     for (auto &it : _components) {
         nts::IComponent* comp = it.second.get();
-        if (dynamic_cast<nts::ComponentOutput*>(comp)) // do a getType
+        if (comp->getType() == "output")
             std::cout << "  " << it.first << ": " << comp->computeComponent(1, _tick) << "\n";
     }
 }

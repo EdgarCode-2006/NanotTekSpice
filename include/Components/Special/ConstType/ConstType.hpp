@@ -2,7 +2,6 @@
 #define CONST_TYPE_HPP_
 #include "Components/AComponent.hpp"
 #include "nts.hpp"
-#include <iostream>
 
 namespace nts
 {

@@ -22,6 +22,7 @@ namespace nts {
             const std::string getName(void) const override {
                 return this->_name;
             };
+            virtual const std::string getType(void) const override { return "component"; };
             IPin &getPin(const std::size_t pinNumber) const override;
             IPin &operator[](const std::size_t pinNumber) const override {
                 return this->getPin(pinNumber);
@@ -31,7 +32,6 @@ namespace nts {
             std::size_t _nbPin;
             std::map<std::size_t, std::unique_ptr<IPin>> _pins;
 
-            std::size_t _tick = -1; // tick stored in each component to signal it has been computed.
     };
 
 }

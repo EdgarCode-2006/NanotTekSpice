@@ -1,7 +1,7 @@
 #include "Parser.hpp"
+#include "Simulator.hpp"
 #include "nts.hpp"
 #include <iostream>
-#include <stdexcept>
 
 int main(const int argc, const char *argv[])
 {
@@ -14,8 +14,13 @@ int main(const int argc, const char *argv[])
         parser.parseFile(argv[1]);
         sim.run();
         return SUCCESS;
-    } catch (const std::runtime_error &e) {
+    } catch (const SimulatorException &e) {
         std::cerr << e.what() << "\n";
+        return ERROR;
+    } catch (const ParserException &e) {
+        std::cerr << e.what() << "\n";
+        return ERROR;
+    } catch (...) {
         return ERROR;
     }
 }

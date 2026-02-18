@@ -7,7 +7,7 @@ namespace nts {
     
     class Component1In1Out : public nts::AComponent {
         public:
-            using Func = std::function<nts::Tristate(nts::Tristate)>;
+            using Func = std::function<nts::Tristate (nts::Tristate)>;
     
             Component1In1Out(const std::string &name, Func func);
             ~Component1In1Out() override = default;
