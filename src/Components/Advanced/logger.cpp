@@ -11,7 +11,7 @@ namespace nts {
             this->_pins[i] = std::make_unique<InputPin>(i, *this);
     }
 
-    unsigned char ComponentLogger::generateAscii(std::array<Tristate, 8> bitsArr) const
+    unsigned char ComponentLogger::generateAscii(const std::array<Tristate, 8> bitsArr) const
     {
         unsigned char result = 0;
 

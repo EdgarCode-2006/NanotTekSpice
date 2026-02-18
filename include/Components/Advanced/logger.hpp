@@ -8,7 +8,7 @@ namespace nts {
             ComponentLogger(const std::string &name);
             ~ComponentLogger() override = default;
 
-            unsigned char generateAscii(std::array<Tristate, 8>) const;
+            unsigned char generateAscii(const std::array<Tristate, 8>) const;
             void writeToFile(const unsigned char c) const;
             nts::Tristate compute(std::size_t pin, std::size_t tick) override;
             void simulate(std::size_t tick) override;
