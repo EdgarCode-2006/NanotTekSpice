@@ -27,6 +27,7 @@ class Parser {
         void parseLink(const std::string &line);
         std::pair<std::string, std::size_t> splitLink(const std::string &link);
         std::string clean(const std::string &line);
+        std::string trimWhiteSpaces(const std::string &line);
 
         Simulator &_sim;
         Factory facto;
