@@ -7,16 +7,15 @@
 #include <sstream>
 #include "Pin/APin.hpp"
 
-std::string trimWhiteSpaces(const std::string &line)
+std::string Parser::trimWhiteSpaces(const std::string &line)
 {
     std::stringstream ss(line);
     std::string word = "";
     std::string result = "";
 
     while (ss >> word) {
-        if (!result.empty()) {
+        if (!result.empty())
             result += ' ';
-        }
         result += word;
     }
     return result;
@@ -28,7 +27,7 @@ std::string Parser::clean(const std::string &line) {
 
     if (pos != std::string::npos)
         clean = clean.substr(0, pos);
-    return trimWhiteSpaces(clean);
+    return this->trimWhiteSpaces(clean);
 }
 
 
