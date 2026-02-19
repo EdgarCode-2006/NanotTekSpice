@@ -25,7 +25,7 @@ namespace nts {
             IComponent &_owner;
             std::list<Link> _links; // links from this pin to others.
             Tristate _value = Tristate::Undefined;
-            std::size_t _tick = 0; // tick stored in each component to signal it has been computed.
+            std::size_t _tick = -1; // tick stored in each component to signal it has been computed.
     };
 
     class APinException : public std::exception {
