@@ -27,6 +27,8 @@ namespace nts {
             IPin &operator[](const std::size_t pinNumber) const override {
                 return this->getPin(pinNumber);
             };
+            IPin *getPinPointer(const std::size_t pinNumber) const override;
+
         protected:
             std::string _name;
             std::size_t _nbPin;

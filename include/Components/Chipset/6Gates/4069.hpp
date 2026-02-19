@@ -2,13 +2,13 @@
 #define INVERTER_HPP_
 #include "Components/Chipset/6Gates/6Gates.hpp"
 #include "IComponent.hpp"
+#include "Components/Gate/1In1Out/not.hpp"
 
 namespace nts
 {
-    class Component4069 : public Component6Gates {
+    class Component4069 : public Component6Gates<ComponentNot> {
         public:
-            Component4069(const std::string &name) : Component6Gates(name, notGate) {};
-            // nts::Tristate compute(std::size_t) override { return nts::Tristate::Undefined; }
+            Component4069(const std::string &name) : Component6Gates(name) {};
     };
 }
 #endif

@@ -10,6 +10,7 @@ namespace nts {
         OUTPUT = 2,
         INOUT = 3
     };
+
     class IComponent;
     class IPin {
         public:
@@ -25,8 +26,9 @@ namespace nts {
             virtual Tristate getCachedValue() const = 0;
             virtual void setCachedValue(Tristate value, std::size_t tick) = 0;
             virtual bool isCached(std::size_t tick) const = 0;
+            virtual bool hasRef() const = 0;
 
-
+            virtual void setRef(IPin *newRef) = 0;
     };
 }
 

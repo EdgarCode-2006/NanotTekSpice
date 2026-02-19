@@ -22,6 +22,8 @@ namespace nts {
     
     nts::Tristate InputPin::compute(size_t tick)
     {
+        if (this->_ref != nullptr)
+            return this->_ref->compute(tick);
         if (this->_links.empty())
             return nts::Tristate::Undefined;
 

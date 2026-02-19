@@ -8,6 +8,10 @@ namespace nts {
     class OutputPin : public APin {
         public:
             OutputPin(const std::size_t pinName, IComponent& owner) : APin{pinName, OUTPUT, owner} {};
+            OutputPin(const std::size_t pinName, IComponent& owner, IPin *pin) : APin{pinName, OUTPUT, owner} {
+                this->setRef(pin);
+            };
+
             void addLink(nts::IComponent& other, const std::size_t otherPin) override;
             nts::Tristate compute(std::size_t tick) override;
     };

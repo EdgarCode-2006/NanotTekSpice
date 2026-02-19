@@ -5,11 +5,12 @@
 #include "nts.hpp"
 #include "IPin.hpp"
 #include <list>
+#include "IPin.hpp"
 
 namespace nts {
     class APin : public IPin {
         public:
-            APin(const std::size_t pinName, const nts::PinType type, IComponent& owner) : _pinName(pinName), _type(type), _owner(owner) {};
+            APin(const std::size_t pinName, const nts::PinType type, IComponent& owner) : _pinName(pinName), _type(type), _owner(owner), _ref(nullptr) {};
 
             std::size_t getName() const noexcept override {return this->_pinName;};
             nts::PinType getType() const noexcept override {return this->_type;};
@@ -19,6 +20,9 @@ namespace nts {
             void setCachedValue(Tristate val, std::size_t tick) override {this->_value = val; this->_tick = tick;};
             bool isCached(std::size_t tick) const override {return this->_tick == tick;};
             Tristate getCachedValue() const override {return this->_value;};
+            void setRef(IPin *newRef) override {this->_ref = newRef;};
+            bool hasRef() const {return this->_ref != nullptr;};
+
         protected:
             std::size_t _pinName;
             nts::PinType _type;
@@ -26,6 +30,7 @@ namespace nts {
             std::list<Link> _links; // links from this pin to others.
             Tristate _value = Tristate::Undefined;
             std::size_t _tick = -1; // tick stored in each component to signal it has been computed.
+            IPin *_ref; // the pin that this pin can reference.
     };
 
     class APinException : public std::exception {

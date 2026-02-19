@@ -25,7 +25,9 @@ namespace nts
             virtual const std::string getName(void) const = 0;
             
             virtual const std::string getType(void) const = 0;
+
             virtual IPin &getPin(const std::size_t pinNumber) const = 0; // pins can be fetched from index directly
+            virtual IPin *getPinPointer(const std::size_t pinNumber) const = 0; // pins can be fetched from index directly
 
             virtual IPin &operator[](const std::size_t pinNumber) const = 0; // shorthand for getPin.
     };
