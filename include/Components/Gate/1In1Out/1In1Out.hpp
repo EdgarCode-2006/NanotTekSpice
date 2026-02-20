@@ -2,6 +2,7 @@
 #define ONE_IN_ONE_OUT_HPP_
 #include "Components/AComponent.hpp"
 #include "nts.hpp"
+#include "Tristate.hpp"
 
 namespace nts {
     
