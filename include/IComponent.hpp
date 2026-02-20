@@ -5,7 +5,6 @@
 #include <string>
 #include "IPin.hpp"
 #include "nts.hpp"
-#include "Tristate.hpp"
 
 namespace nts
 {

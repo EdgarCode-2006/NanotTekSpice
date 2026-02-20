@@ -2,7 +2,6 @@
 #define FOURGATES_HPP_
 #include "Components/AComponent.hpp"
 #include "nts.hpp"
-#include <unordered_map>
 #include "Pin/PinTypes/outputPin.hpp"
 #include "Pin/PinTypes/inputPin.hpp"
 

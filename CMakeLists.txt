@@ -22,6 +22,7 @@ add_executable(nanotekspice
     src/Components/Gate/1In1Out/1In1Out.cpp
     src/Components/Gate/2In1Out/2In1Out.cpp
     src/Components/Advanced/4008.cpp
+    src/Components/Advanced/FlipFlop.cpp
     src/Components/Advanced/2716.cpp
     src/Components/Advanced/4013.cpp
     src/Components/Advanced/4017.cpp
