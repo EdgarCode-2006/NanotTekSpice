@@ -8,16 +8,16 @@ namespace nts {
     }
 
     void ComponentClock::simulate(std::size_t tick)
-    {
-        if (this->_nextValue != this->_value) {
-            this->_value = this->_nextValue;
-        } else {
-            if (this->_value == Tristate::True)
-                this->_value = Tristate::False;
-            else if (this->_value == Tristate::False)
-                this->_value = Tristate::True;
-        }
-        this->_nextValue = this->_value;
-        this->_pins[1]->setCachedValue(this->_value, tick);
-    }
+{
+    if (this->_nextValue != nts::Tristate::Undefined) {
+        this->_value = this->_nextValue;
+        this->_nextValue = nts::Tristate::Undefined;
+    } 
+    else
+        if (this->_value == nts::Tristate::True)
+            this->_value = nts::Tristate::False;
+        else if (this->_value == nts::Tristate::False)
+            this->_value = nts::Tristate::True;
+    this->_pins[1]->setCachedValue(this->_value, tick);
+}
 }

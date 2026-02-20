@@ -58,6 +58,8 @@ bool Simulator::setValue(std::string &line) {
 }
 
 void Simulator::addComponent(const std::string &name, std::unique_ptr<nts::IComponent> component) {
+    if (this->_components.find(name) != this->_components.end())
+        throw SimulatorException("Component name already exists.");
     this->_components[name] = std::move(component);
 }
 

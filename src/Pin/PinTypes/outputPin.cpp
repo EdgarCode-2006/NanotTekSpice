@@ -1,5 +1,6 @@
 #include "Pin/PinTypes/outputPin.hpp"
 #include "IComponent.hpp"
+#include <iostream>
 
 namespace nts
 {
@@ -21,6 +22,8 @@ namespace nts
 
     nts::Tristate OutputPin::compute(std::size_t tick)
     {
+        if (this->_ref != nullptr)
+            return this->_ref->compute(tick);
         return this->_owner.compute(this->_pinName, tick);
     }
 }

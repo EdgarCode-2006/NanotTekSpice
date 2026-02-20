@@ -1,6 +1,7 @@
 #include "Components/Advanced/4008.hpp"
 #include "Pin/PinTypes/inputPin.hpp"
 #include "Pin/PinTypes/outputPin.hpp"
+#include "Tristate.hpp"
 
 namespace nts {
     Component4008::Component4008(const std::string &name) : AComponent(name, 16)

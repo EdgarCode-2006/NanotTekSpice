@@ -10,6 +10,12 @@ namespace nts {
         return *this->_pins.at(pinNumber);
     }
 
+    IPin *AComponent::getPinPointer(const std::size_t pinNumber) const {
+        if (this->_pins.find(pinNumber) == this->_pins.end())
+            throw APinException("Pin not in scope.");
+        return this->_pins.at(pinNumber).get();
+    }
+
     void AComponent::setLink(std::size_t pinNumber, nts::IComponent &other, std::size_t otherPinNumber)
     {
         if (pinNumber == 0 || (this->_nbPin > 0 && pinNumber > this->_nbPin)) {
