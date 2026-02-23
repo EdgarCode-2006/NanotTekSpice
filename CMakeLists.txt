@@ -1,12 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-
 project(nanotekspice LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_BUILD_PARALLEL_LEVEL 8)
 
-add_executable(nanotekspice
+# Build core library
+add_library(nanotekspice_lib
     src/Parser.cpp
     src/Factory.cpp
     src/Simulator.cpp
@@ -32,11 +31,15 @@ add_executable(nanotekspice
     src/Components/Advanced/4514.cpp
     src/Components/Advanced/4801.cpp
     src/Components/Advanced/logger.cpp
-    src/main.cpp
 )
 
-target_include_directories(nanotekspice PRIVATE include)
-target_compile_options(nanotekspice PRIVATE -Wall -Wextra -Werror)
+target_include_directories(nanotekspice_lib PUBLIC include)
+target_compile_options(nanotekspice_lib PRIVATE -Wall -Wextra -Werror)
 
-find_package(Curses REQUIRED)
-target_link_libraries(nanotekspice PRIVATE ${CURSES_LIBRARIES})
+# Main executable
+add_executable(nanotekspice src/main.cpp)
+target_link_libraries(nanotekspice PRIVATE nanotekspice_lib)
+
+# Enable tests
+enable_testing()
+add_subdirectory(tests)
