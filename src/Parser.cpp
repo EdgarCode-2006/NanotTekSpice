@@ -77,7 +77,6 @@ void Parser::parseFile(const std::string &filename) {
 }
 
 
-
 void Parser::parseChipset(const std::string &line) {
     std::stringstream ss(line);
     std::string type;
@@ -108,6 +107,8 @@ std::pair<std::string, std::size_t> Parser::splitLink(const std::string &link)
     if (name.empty() || pinStr.empty())
         throw ParserException("Invalid link format: empty name or pin.");
 
+    if (!std::all_of(pinStr.begin(), pinStr.end(), isdigit))
+        throw ParserException("Pin nan");
     std::size_t pin;
 
     try {
