@@ -21,40 +21,40 @@ namespace nts {
         this->_pins[14] = std::make_unique<OutputPin>(14, *this); // enable
     }
 
-
-    uint8_t Component4512::generateNum(const std::array<Tristate, 3> bitsArr) const
-    {
-        uint8_t result = 0;
-
-
-        for (std::size_t i = 0; i < 3; i++) {
-            if (bitsArr[i] == Tristate::True)
-                result |= (1 << i);
-        }
-        return result;
-    }
-
-
     Tristate Component4512::compute(std::size_t pin, std::size_t tick)
     {
+        if (pin != 14)
+            return this->_pins[pin]->getCachedValue();
+
         Tristate a = this->computeComponent(11, tick);
         Tristate b = this->computeComponent(12, tick);
         Tristate c = this->computeComponent(13, tick);
         Tristate inhibit = this->computeComponent(10, tick);
+        Tristate oe = this->computeComponent(15, tick);
 
+        if (oe == Tristate::True) {
+            this->_pins[14]->setCachedValue(Tristate::Undefined, tick);
+            return Tristate::Undefined;
+        }
+        if (inhibit == Tristate::True) {
+            this->_pins[14]->setCachedValue(Tristate::False, tick);
+            return Tristate::False;
+        }
+        if (a == Tristate::Undefined ||
+            b == Tristate::Undefined ||
+            c == Tristate::Undefined) {
+            this->_pins[14]->setCachedValue(Tristate::Undefined, tick);
+            return Tristate::Undefined;
+        }
 
-        uint8_t num = this->generateNum({a, b, c}) + 1;
+        uint8_t index =
+            (c == Tristate::True ? 4 : 0) |
+            (b == Tristate::True ? 2 : 0) |
+            (a == Tristate::True ? 1 : 0);
+        std::size_t inputPin = index + 1;
+        Tristate result = this->computeComponent(inputPin, tick);
 
-        num = (num == 8) ? 9 : num;
-    
-        Tristate x = this->computeComponent(num, tick);
-
-
-        if (inhibit == Tristate::True)
-            x = Tristate::False;
-        else if (this->computeComponent(15, tick) == Tristate::True)
-            x = Tristate::Undefined;
-        this->_pins[pin]->setCachedValue(x, tick);
-        return _pins[pin]->getCachedValue();
+        this->_pins[14]->setCachedValue(result, tick);
+        return result;
     }
 }

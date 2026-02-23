@@ -10,7 +10,6 @@ namespace nts {
 
             void simulate(std::size_t tick) override {(void)tick;};
             nts::Tristate compute(std::size_t pin, std::size_t tick) override;
-            uint8_t generateNum(const std::array<Tristate, 3> bitsArr) const;
     };
 }
 #endif
