@@ -6,6 +6,8 @@
 #include "Components/Chipset/4Gates/4001.hpp"
 
 #include "Components/Advanced/4008.hpp"
+#include "Components/Advanced/4512.hpp"
+#include "Components/Advanced/4017.hpp"
 #include "Components/Advanced/4013.hpp"
 #include "Components/Advanced/logger.hpp"
 
@@ -72,6 +74,12 @@ Factory::Factory()
     };
     this->_fMap["4013"] = [](const std::string &name) {
         return std::make_unique<nts::Component4013>(name);
+    };
+    this->_fMap["4512"] = [](const std::string &name) {
+        return std::make_unique<nts::Component4512>(name);
+    };
+    this->_fMap["4017"] = [](const std::string &name) {
+        return std::make_unique<nts::Component4017>(name);
     };
     this->_fMap["logger"] = [](const std::string &name) {
         return std::make_unique<nts::ComponentLogger>(name);

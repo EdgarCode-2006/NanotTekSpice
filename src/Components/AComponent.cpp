@@ -2,6 +2,7 @@
 #include "Pin/APin.hpp"
 #include "nts.hpp"
 #include <stdexcept>
+#include <iostream>
 
 namespace nts {
     IPin &AComponent::getPin(const std::size_t pinNumber) const {
