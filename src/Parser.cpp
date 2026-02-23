@@ -67,13 +67,13 @@ void Parser::parseFile(const std::string &filename) {
         else if (this->_state == LINK)
             this->parseLink(line);
         else
-            throw ParserException("Invalid syntax."); // same
+            throw ParserException("Invalid syntax.");
     }
 
     if (isChipset == false)
-        throw ParserException("Missing Chipset."); // same
+        throw ParserException("Missing Chipset.");
     if (isLink == false)
-        throw ParserException("Missing Links."); // same
+        throw ParserException("Missing Links.");
 }
 
 
@@ -109,15 +109,13 @@ std::pair<std::string, std::size_t> Parser::splitLink(const std::string &link)
 
     if (!std::all_of(pinStr.begin(), pinStr.end(), isdigit))
         throw ParserException("Pin nan");
-    std::size_t pin;
+    std::size_t pin = 0;
 
     try {
         pin = std::stoul(pinStr);
     } catch (...) {
         throw ParserException("Invalid pin number.");
     }
-
-    //Factory
 
     return {name, pin};
 }
@@ -126,9 +124,9 @@ std::pair<std::string, std::size_t> Parser::splitLink(const std::string &link)
 void Parser::parseLink(const std::string &line) {
     std::stringstream ss(line);
 
-    std::string link1;
-    std::string link2;
-    std::string extra;
+    std::string link1 = "";
+    std::string link2 = "";
+    std::string extra = "";
 
 
     if (!(ss >> link1 >> link2))
