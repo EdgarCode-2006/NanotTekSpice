@@ -1,7 +1,7 @@
 #include <criterion/criterion.h>
 #include "Parser.hpp"
 #include "Simulator.hpp"
-
+#include <iostream>
 
 //  .chipsets part of the parser nts file thing
 Test(Parser, loads_invalid_extension_file)
@@ -172,4 +172,30 @@ Test(Parser, load_invalid_outToOut_file)
         ParserException,
         "output Component to output component should throw ParserException"
     );
+}
+
+Test(Parser, load_invalid_dupCompName_file)
+{
+    Simulator sim;
+    Parser parser(sim);
+
+    cr_assert_throw(
+        parser.parseFile("tests_files/ParserTester/chipset/dupCompName.nts"),
+        ParserException,
+        "component name duplication should throw ParserException"
+    );
+}
+
+// Validating behaviour
+Test(Parser, load_valid_validateName_file)
+{
+    Simulator sim;
+    Parser parser(sim);
+ 
+    parser.parseFile("test_files/ParserTester/validateName.nts");
+
+    nts::IComponent *comp =  sim.getComponent("in_1");
+
+    cr_assert_eq(comp->getName(), "in_1");
+    cr_assert(comp->getPinPointer(1) != NULL);
 }

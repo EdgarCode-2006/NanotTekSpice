@@ -19,4 +19,4 @@ target_compile_options(unit_tests PRIVATE
     ${CRITERION_CFLAGS_OTHER}
 )
 
-add_test(NAME unit_tests COMMAND unit_tests)
+add_test(NAME unit_tests COMMAND unit_tests WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
