@@ -17,7 +17,7 @@ namespace nts {
 
         for (std::size_t i = 0; i < 8; i++) {
             if (bitsArr[i] == Tristate::True)
-                result |= (1 << i);
+                result |= (1 << (7 - i));
         }
         return result;
     }

@@ -6,6 +6,7 @@
 #include <string>
 #include <sstream>
 #include "Pin/APin.hpp"
+#include <algorithm>
 
 std::string Parser::trimWhiteSpaces(const std::string &line)
 {
@@ -74,6 +75,8 @@ void Parser::parseFile(const std::string &filename) {
         throw ParserException("Missing Chipset.");
     if (isLink == false)
         throw ParserException("Missing Links.");
+    if (this->componentCount == 0)
+        throw ParserException("Missing components.");
 }
 
 
@@ -89,6 +92,7 @@ void Parser::parseChipset(const std::string &line) {
         throw ParserException("Invalid syntax.");
     try {
         this->_sim.addComponent(name, this->facto.createComponent(type, name));
+        this->componentCount++;
     } catch (...) {
         throw ParserException("Factory error.");
     }

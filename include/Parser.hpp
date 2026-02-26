@@ -31,6 +31,7 @@ class Parser {
 
         Simulator &_sim;
         Factory facto;
+        std::size_t componentCount = 0;
 };
 
 class ParserException : public std::exception {
