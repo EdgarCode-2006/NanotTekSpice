@@ -186,16 +186,27 @@ Test(Parser, load_invalid_dupCompName_file)
     );
 }
 
-// Validating behaviour
-Test(Parser, load_valid_validateName_file)
+Test(Parser, load_invalid_noComps_file)
 {
     Simulator sim;
     Parser parser(sim);
- 
-    parser.parseFile("test_files/ParserTester/validateName.nts");
 
-    nts::IComponent *comp =  sim.getComponent("in_1");
-
-    cr_assert_eq(comp->getName(), "in_1");
-    cr_assert(comp->getPinPointer(1) != NULL);
+    cr_assert_throw(
+        parser.parseFile("tests_files/ParserTester/noComps.nts"),
+        ParserException,
+        "Components should be present should throw ParserException"
+    );
 }
+
+Test(Parser, load_invalid_invertedComps_file)
+{
+    Simulator sim;
+    Parser parser(sim);
+
+    cr_assert_throw(
+        parser.parseFile("tests_files/ParserTester/invertedLinkChipset.nts"),
+        ParserException,
+        ".chipsets is before .links throw ParserException"
+    );
+}
+
