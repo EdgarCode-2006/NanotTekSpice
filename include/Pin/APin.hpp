@@ -21,7 +21,7 @@ namespace nts {
             bool isCached(std::size_t tick) const override {return this->_tick == tick;};
             Tristate getCachedValue() const override {return this->_value;};
             void setRef(IPin *newRef) override {this->_ref = newRef;};
-            bool hasRef() const {return this->_ref != nullptr;};
+            bool hasRef() const override {return this->_ref != nullptr;};
 
         protected:
             std::size_t _pinName;

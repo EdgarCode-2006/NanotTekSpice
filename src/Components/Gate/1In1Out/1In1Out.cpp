@@ -1,7 +1,6 @@
 #include "Components/Gate/1In1Out/1In1Out.hpp"
 #include "Pin/PinTypes/inputPin.hpp"
 #include "Pin/PinTypes/outputPin.hpp"
-#include <iostream>
 
 namespace nts {
     Component1In1Out::Component1In1Out(const std::string &name, Func func) : nts::AComponent(name, 2), _func(func) {

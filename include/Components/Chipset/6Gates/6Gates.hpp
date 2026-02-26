@@ -4,7 +4,6 @@
 #include "nts.hpp"
 #include "Pin/PinTypes/outputPin.hpp"
 #include "Pin/PinTypes/inputPin.hpp"
-#include <iostream>
 
 namespace nts {
 
