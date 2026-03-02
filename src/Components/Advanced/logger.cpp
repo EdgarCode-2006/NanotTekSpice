@@ -30,12 +30,12 @@ namespace nts {
     }
 
     void ComponentLogger::simulate(std::size_t tick) {
+        if (tick <= this->_lastTick && tick != 0)
+            return;
         // Read inhibit and clock
         nts::Tristate currentClock = this->computeComponent(9,tick);
         nts::Tristate inhibit = this->computeComponent(10,tick);
 
-        if (tick <= this->_lastTick && tick != 0)
-            return;
         if (this->_prevClockState != nts::Tristate::True && currentClock == nts::Tristate::True) {
             if (inhibit != nts::Tristate::True) {
                 std::array<Tristate, 8> arr;
