@@ -17,7 +17,7 @@ namespace nts {
 
         for (std::size_t i = 0; i < 8; i++) {
             if (bitsArr[i] == Tristate::True)
-                result |= (1 << (7 - i));
+                result |= (1 << i);
         }
         return result;
     }
@@ -34,26 +34,30 @@ namespace nts {
         nts::Tristate currentClock = this->computeComponent(9,tick);
         nts::Tristate inhibit = this->computeComponent(10,tick);
 
-        if (this->_prevClockState == nts::Tristate::False && currentClock == nts::Tristate::True) {
-            if (inhibit == nts::Tristate::False) {
+        if (tick <= this->_lastTick && tick != 0)
+            return;
+        if (this->_prevClockState != nts::Tristate::True && currentClock == nts::Tristate::True) {
+            if (inhibit != nts::Tristate::True) {
                 std::array<Tristate, 8> arr;
-                bool valid = true;
+                bool valid = false;
 
                 for (std::size_t i = 0; i < 8; ++i) {
                     arr[i] = this->computeComponent(i + 1, tick);
                     if (arr[i] == nts::Tristate::Undefined) {
-                        valid = false;
+                        valid = true;
+                        break;
                     }
                 }
 
-                if (valid == true) {
-                    unsigned char ascii = generateAscii(arr);
-                    writeToFile(ascii);
+                if (!valid) {
+                    unsigned char ascii = this->generateAscii(arr);
+                    this->writeToFile(ascii);
                 }
 
             }
         }
         this->_prevClockState = currentClock; // update for next tick
+        this->_lastTick = tick;
     }
 
     nts::Tristate ComponentLogger::compute(std::size_t pin, std::size_t tick)
