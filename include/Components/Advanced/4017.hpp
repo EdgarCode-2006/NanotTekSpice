@@ -16,6 +16,8 @@ namespace nts {
         private:
             unsigned _counter = 0;
             nts::Tristate _prevClock = nts::Tristate::False;
+            nts::Tristate _prevCe = nts::Tristate::False;
+            size_t _lastTick = 0;
     };
 }
 #endif
