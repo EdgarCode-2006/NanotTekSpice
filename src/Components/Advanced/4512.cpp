@@ -1,6 +1,7 @@
 #include "Components/Advanced/4512.hpp"
 #include "Pin/PinTypes/inputPin.hpp"
 #include "Pin/PinTypes/outputPin.hpp"
+#include <iostream>
 
 namespace nts {
 
@@ -51,7 +52,7 @@ namespace nts {
             (c == Tristate::True ? 4 : 0) |
             (b == Tristate::True ? 2 : 0) |
             (a == Tristate::True ? 1 : 0);
-        std::size_t inputPin = index + 1;
+        std::size_t inputPin = (index < 7) ? (index + 1) : 9;
         Tristate result = this->computeComponent(inputPin, tick);
 
         this->_pins[14]->setCachedValue(result, tick);
