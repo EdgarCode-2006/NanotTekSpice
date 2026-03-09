@@ -1,6 +1,7 @@
 #include "Components/Advanced/4017.hpp"
 #include "Pin/PinTypes/outputPin.hpp"
 #include "Pin/PinTypes/inputPin.hpp"
+#include "nts.hpp"
 
 namespace nts {
 
@@ -17,6 +18,8 @@ namespace nts {
 
     void Component4017::simulate(std::size_t tick)
     {
+        if (tick <= this->_lastTick && tick != 0)
+            return;
         Tristate clk = this->computeComponent(14, tick);
         Tristate ce  = this->computeComponent(13, tick);
         Tristate rst = this->computeComponent(15, tick);
@@ -24,12 +27,16 @@ namespace nts {
         if (rst == Tristate::True) {
             _counter = 0;
         } else {
-            bool allow = (ce == Tristate::False);
-            if (allow && _prevClock == Tristate::False && clk == Tristate::True) {
+            //The counter is advanced by either
+            bool cond1 = (this->_prevClock == Tristate::False && clk == Tristate::True && ce == Tristate::False); // a LOW-to-HIGH transition at clock while ce is LOW 
+            // or
+            bool cond2 = (this->_prevCe == Tristate::True && ce == Tristate::False && clk == Tristate::True); // a HIGH-to-LOW transition at ce while clock is HIG
+            if (cond1 || cond2)
                 _counter = (_counter + 1) % 10;
-            }
         }
         _prevClock = clk;
+        this->_prevCe = ce;
+        this->_lastTick = tick;
     }
 
     nts::Tristate Component4017::compute(std::size_t pin, std::size_t tick)
@@ -51,7 +58,7 @@ namespace nts {
             case 10: return (state == 4) ? Tristate::True : Tristate::False;
             case 11: return (state == 9) ? Tristate::True : Tristate::False;
             case 12:
-                return (state == 9) ? Tristate::True : Tristate::False;
+                return (state < 5) ? Tristate::True : Tristate::False;
             default:
                 return Tristate::Undefined;
         }

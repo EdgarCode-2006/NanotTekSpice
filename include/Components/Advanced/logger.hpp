@@ -1,6 +1,7 @@
 #ifndef LOGGER_HPP_
 #define LOGGER_HPP_
 #include "Components/AComponent.hpp"
+#include <cstddef>
 
 namespace nts {
     class ComponentLogger : public AComponent {
@@ -14,6 +15,7 @@ namespace nts {
             void simulate(std::size_t tick) override;
         private:
             Tristate _prevClockState = Tristate::Undefined;
+            size_t _lastTick = 0;
     };
 }
 #endif
